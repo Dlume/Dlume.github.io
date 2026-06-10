@@ -8,19 +8,121 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@200;400;600;700;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:"Noto Serif SC",serif;color:#1a1a1a;background:#f5f2eb;overflow-x:hidden;-webkit-font-smoothing:antialiased}::selection{background:#2c3e6b;color:#f5f2eb}.ink-dot{position:fixed;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(44,62,107,0.07) 0%,transparent 70%);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);opacity:0;transition:opacity .5s}body:hover .ink-dot{opacity:1}section{position:relative;overflow:hidden}.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#f5f2eb;padding:2rem;position:relative}.hero-wash{position:absolute;inset:0;pointer-events:none}.hero-wash .w{position:absolute;border-radius:50%;filter:blur(80px);opacity:0}.hero-wash .w:nth-child(1){width:500px;height:500px;top:-20%;left:-10%;background:radial-gradient(circle,rgba(44,62,107,0.06),transparent);animation:washDrift 10s ease-in-out infinite}.hero-wash .w:nth-child(2){width:350px;height:350px;bottom:-10%;right:-5%;background:radial-gradient(circle,rgba(74,124,155,0.04),transparent);animation:washDrift 8s ease-in-out infinite 2s}.hero-wash .w:nth-child(3){width:250px;height:250px;top:50%;left:60%;background:radial-gradient(circle,rgba(44,62,107,0.04),transparent);animation:washDrift 12s ease-in-out infinite 4s}@keyframes washDrift{0%,100%{opacity:0;transform:scale(.8) translateY(10px)}50%{opacity:1;transform:scale(1.3) translateY(-10px)}}.hero-center{text-align:center;position:relative;z-index:1}.brush-name{font-family:"Ma Shan Zheng",cursive;font-size:clamp(5rem,16vw,12rem);color:#1a1a1a;line-height:1;letter-spacing:.08em;position:relative;display:inline-block}.brush-name::after{content:"";position:absolute;bottom:.08em;left:-3%;width:0;height:.025em;background:#2c3e6b;transition:width .8s cubic-bezier(.22,1,.36,1)}.brush-name:hover::after{width:106%}.char{display:inline-block;opacity:0;transform:translateY(20px)}.char.r{animation:brushIn .7s cubic-bezier(.22,1,.36,1) forwards}@keyframes brushIn{0%{opacity:0;transform:translateY(20px) scale(1.08)}100%{opacity:1;transform:translateY(0) scale(1)}}.hero-tags{font-size:clamp(.8rem,1.8vw,1.1rem);color:#4a7c9b;margin-top:1rem;letter-spacing:.15em;opacity:0;animation:fadeUp 1s ease 1.8s forwards}.brush-sub{font-family:"Ma Shan Zheng",cursive;font-size:clamp(1rem,2.5vw,1.6rem);color:#1a1a1a;margin-top:.5rem;letter-spacing:.2em;opacity:0;animation:fadeUp 1s ease 2.3s forwards}@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.scroll-down{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2;color:#8a7e6b;font-size:.7rem;font-family:"Ma Shan Zheng",cursive;letter-spacing:.15em;opacity:.5}.scroll-line{width:1px;height:36px;background:linear-gradient(#8a7e6b,transparent);animation:scrollInk 2s ease-in-out infinite}@keyframes scrollInk{0%,100%{opacity:.2;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.4)}}.sec-label{text-align:center;margin-bottom:2rem}.sec-label s{font-family:"Ma Shan Zheng",cursive;font-size:.85rem;color:#8a7e6b;letter-spacing:.3em;position:relative}.sec-label s::before,.sec-label s::after{content:"\2014\2014";color:rgba(44,62,107,0.15);margin:0 .6em;font-size:.7rem}.journey-section{padding:80px 2rem;background:#f5f2eb}.journey-inner{max-width:1200px;margin:0 auto}.journey-headline{font-family:"Ma Shan Zheng",cursive;font-size:clamp(1.8rem,4vw,2.8rem);text-align:center;margin-bottom:1rem;color:#1a1a1a;letter-spacing:.06em}.journey-headline em{font-style:normal;color:#2c3e6b}.journey-sub{text-align:center;color:#8a7e6b;font-size:.85rem;margin-bottom:2.5rem;font-family:"Ma Shan Zheng",cursive;letter-spacing:.12em}.journey-two-screens{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:768px){.journey-two-screens{grid-template-columns:1fr}}.journey-window{border-radius:12px;overflow:hidden;box-shadow:0 4px 30px rgba(44,62,107,0.08);background:#fff;height:70vh;display:flex;flex-direction:column;border:1px solid rgba(44,62,107,0.06)}.journey-window-bar{background:#ede8df;padding:12px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(44,62,107,0.08);flex-shrink:0}.journey-window-dots{display:flex;gap:6px}.journey-window-dots span{width:10px;height:10px;border-radius:50%}.journey-window-title{font-size:11px;color:#8a7e6b;font-weight:400;font-family:"Ma Shan Zheng",cursive;letter-spacing:.08em}.journey-chat-area{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:#faf8f4}.jchat{max-width:88%}.jchat-name{font-size:10px;color:#8a7e6b;margin-bottom:3px;font-weight:600;font-family:"Ma Shan Zheng",cursive;letter-spacing:.08em}.jchat-tag{font-size:10px;color:#4a7c9b;font-weight:700;margin-bottom:3px}.jchat-msg{padding:10px 14px;border-radius:4px;font-size:13px;line-height:1.7}.jchat--host{align-self:flex-start}.jchat--host .jchat-msg{background:#2c3e6b;color:#ede8df}.jchat--me{align-self:flex-end}.jchat--me .jchat-msg{background:transparent;color:#1a1a1a;border:1px solid rgba(44,62,107,0.12)}.jchat--me .jchat-name{text-align:right}.chat-bubble{opacity:0;transform:translateY(15px) scale(0.97);transition:opacity .5s ease,transform .5s ease}}.opinion{padding:5rem 2rem;background:#fff;text-align:center}.oi{max-width:700px;margin:0 auto;position:relative}.opinion-deco{font-family:"Ma Shan Zheng",cursive;font-size:clamp(5rem,16vw,10rem);color:rgba(44,62,107,0.035);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;user-select:none;line-height:1}.ot{font-family:"Ma Shan Zheng",cursive;font-size:clamp(1.5rem,3.5vw,2.6rem);color:#1a1a1a;line-height:1.5;letter-spacing:.08em;font-weight:400;position:relative;z-index:1}.ot .hl{color:#2c3e6b}.of{font-size:.8rem;color:#8a7e6b;margin-top:1rem;letter-spacing:.12em;font-family:"Ma Shan Zheng",cursive}.skills{padding:5rem 2rem;background:#f5f2eb}.ski{max-width:900px;margin:0 auto}.skg{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:768px){.skg{grid-template-columns:1fr}}.skc{border-radius:3px;padding:2rem 1.8rem;position:relative;overflow:hidden;border:1px solid rgba(44,62,107,0.06);transition:transform .3s ease,box-shadow .3s ease;cursor:default}.skc:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(44,62,107,0.06)}.skc--1{background:#fff}.skc--2{background:#1a1a1a;color:#ede8df}.skc--2 .sk-t{color:rgba(255,255,255,0.7)}.skc-num{font-family:"Ma Shan Zheng",cursive;font-size:2rem;line-height:1;color:#2c3e6b;opacity:.25;margin-bottom:.5rem}.skc--2 .skc-num{color:rgba(255,255,255,0.2)}.skc-title{font-family:"Ma Shan Zheng",cursive;font-size:1.1rem;margin-bottom:.6rem;letter-spacing:.04em}.skc-desc{font-size:.85rem;line-height:1.7;font-weight:300;opacity:.85}.sk-t{display:inline-block;margin-top:.8rem;padding:.15rem .6rem;border:1px solid currentColor;font-size:.65rem;letter-spacing:.06em;font-family:"Ma Shan Zheng",cursive;opacity:.4;margin-right:.4rem;margin-bottom:.3rem}.works{padding:5rem 2rem;background:#fff;overflow:hidden}.ws{display:flex;gap:16px;overflow-x:auto;padding:1rem 0 1.5rem;scroll-snap-type:x mandatory;max-width:1100px;margin:0 auto}.ws::-webkit-scrollbar{height:2px}.ws::-webkit-scrollbar-track{background:rgba(44,62,107,0.04)}.ws::-webkit-scrollbar-thumb{background:rgba(44,62,107,0.12);border-radius:2px}.wc{flex:0 0 300px;background:#faf8f4;border-radius:3px;padding:2rem 1.5rem;scroll-snap-align:start;cursor:pointer;border:1px solid rgba(44,62,107,0.05);transition:transform .3s ease,box-shadow .3s ease}.wc:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(44,62,107,0.05)}.wc-tag{display:inline-block;font-size:.65rem;color:#4a7c9b;margin-bottom:.6rem;letter-spacing:.06em;font-family:"Ma Shan Zheng",cursive;opacity:.7}.wc-title{font-family:"Ma Shan Zheng",cursive;font-size:1.05rem;margin-bottom:.5rem;letter-spacing:.04em}.wc-desc{font-size:.8rem;color:#666;line-height:1.6;font-weight:300}.wc-hit{font-size:.7rem;color:#8a7e6b;margin-top:.8rem;font-family:"Ma Shan Zheng",cursive;opacity:.4}.modal-overlay{position:fixed;inset:0;background:rgba(26,26,26,0.7);z-index:10000;display:none;justify-content:center;align-items:center;padding:2rem;backdrop-filter:blur(4px)}.modal-overlay.open{display:flex}.modal-box{background:#faf8f4;border-radius:6px;max-width:700px;width:100%;max-height:85vh;overflow-y:auto;padding:3rem 2.5rem;position:relative;border:1px solid rgba(44,62,107,0.08);box-shadow:0 30px 80px rgba(0,0,0,0.2)}.modal-close{position:absolute;top:1rem;right:1.2rem;background:none;border:none;font-size:1.5rem;color:#8a7e6b;cursor:pointer;font-family:"Ma Shan Zheng",cursive;transition:color .3s}.modal-close:hover{color:#1a1a1a}.modal-tag{font-size:.7rem;color:#4a7c9b;margin-bottom:.5rem;letter-spacing:.1em;font-family:"Ma Shan Zheng",cursive}.modal-title{font-family:"Ma Shan Zheng",cursive;font-size:1.6rem;margin-bottom:1rem;letter-spacing:.05em}.modal-body{font-weight:300;font-size:.95rem;line-height:1.9;color:#333;white-space:pre-wrap}.modal-body p{margin-bottom:1em}.contact{background:#1a1a1a;color:#ede8df;padding:5rem 2rem;text-align:center;position:relative}.contact::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(44,62,107,0.12),transparent 60%);pointer-events:none}.ci{max-width:520px;margin:0 auto;position:relative;z-index:1}.contact h2{font-family:"Ma Shan Zheng",cursive;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.5rem;letter-spacing:.1em}.contact .sub{font-size:.85rem;opacity:.4;margin-bottom:2.5rem;font-weight:200;letter-spacing:.05em}.cl{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-bottom:2.5rem}.cl a{color:#ede8df;text-decoration:none;font-size:.9rem;opacity:.55;transition:opacity .3s;letter-spacing:.08em;font-family:"Ma Shan Zheng",cursive;position:relative}.cl a::after{content:"";position:absolute;bottom:-2px;left:0;width:0;height:1px;background:#4a7c9b;transition:width .3s}.cl a:hover{opacity:1}.cl a:hover::after{width:100%}.cq{font-weight:200;font-size:.8rem;opacity:.25;line-height:1.8}.seal{width:44px;height:44px;border:1.5px solid rgba(240,237,232,0.15);border-radius:50%;margin:0 auto 1.5rem;display:flex;align-items:center;justify-content:center;font-family:"Ma Shan Zheng",cursive;font-size:.55rem;color:rgba(240,237,232,0.3);letter-spacing:.1em;transition:all .4s}.seal:hover{border-color:rgba(240,237,232,0.35);color:rgba(240,237,232,0.5);transform:rotate(-4deg)}footer{background:#1a1a1a;color:rgba(240,237,232,0.2);text-align:center;padding:1.5rem;font-size:.7rem;font-weight:200;letter-spacing:.08em;border-top:1px solid rgba(240,237,232,0.03)}.fade{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.fade.in{opacity:1;transform:translateY(0)}@media(max-width:768px){.skc{padding:1.5rem}.wc{flex:0 0 260px}.cl{gap:1.2rem}.modal-box{padding:2rem 1.5rem}.journey-window{height:60vh}}</style></head><body><div class="ink-dot" id="inkDot"></div><section class="hero">
-  <div class="hero-wash"><div class="w"></div><div class="w"></div><div class="w"></div></div>
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:"Noto Serif SC",serif;color:#1a1a1a;background:#f5f2eb;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:#2c3e6b;color:#f5f2eb}
+.ink-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ink-bg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(44,62,107,0.04) 0%,transparent 50%),radial-gradient(ellipse at 70% 80%,rgba(74,124,155,0.03) 0%,transparent 50%),radial-gradient(ellipse at 50% 50%,rgba(44,62,107,0.02) 0%,transparent 70%)}
+.ink-bg::after{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='400' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.01' numOctaves='5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");opacity:0.05;mix-blend-mode:multiply}
+.ink-dot{position:fixed;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(44,62,107,0.07) 0%,transparent 70%);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);opacity:0;transition:opacity .5s}
+body:hover .ink-dot{opacity:1}
+section{position:relative}
+.sec-label{text-align:center;margin-bottom:2rem}
+.sec-label s{font-family:"Ma Shan Zheng",cursive;font-size:.85rem;color:#8a7e6b;letter-spacing:.3em;position:relative}
+.sec-label s::before,.sec-label s::after{content:"\2014\2014";color:rgba(44,62,107,0.15);margin:0 .6em;font-size:.7rem}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:2rem;position:relative}
+.hero-center{text-align:center;position:relative;z-index:1}
+.brush-name{font-family:"Ma Shan Zheng",cursive;font-size:clamp(5rem,16vw,12rem);color:#1a1a1a;line-height:1;letter-spacing:.08em;position:relative;display:inline-block}
+.brush-name::after{content:"";position:absolute;bottom:.08em;left:-3%;width:0;height:.025em;background:#2c3e6b;transition:width .8s cubic-bezier(.22,1,.36,1)}
+.brush-name:hover::after{width:106%}
+.char{display:inline-block;opacity:0;transform:translateY(20px)}
+.char.r{animation:brushIn .7s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes brushIn{0%{opacity:0;transform:translateY(20px) scale(1.08)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.hero-tags{font-size:clamp(.8rem,1.8vw,1.1rem);color:#4a7c9b;margin-top:1rem;letter-spacing:.15em;opacity:0;animation:fadeUp 1s ease 1.8s forwards}
+.hero-motto{font-family:"Ma Shan Zheng",cursive;font-size:clamp(1rem,2.5vw,1.6rem);color:#1a1a1a;margin-top:.5rem;letter-spacing:.2em;opacity:0;animation:fadeUp 1s ease 2.3s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.scroll-down{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2;color:#8a7e6b;font-size:.7rem;font-family:"Ma Shan Zheng",cursive;letter-spacing:.15em;opacity:.5}
+.scroll-line{width:1px;height:36px;background:linear-gradient(#8a7e6b,transparent);animation:scrollInk 2s ease-in-out infinite}
+@keyframes scrollInk{0%,100%{opacity:.2;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.4)}}
+.journey-section{padding:80px 2rem}
+.journey-inner{max-width:1200px;margin:0 auto}
+.journey-headline{font-family:"Ma Shan Zheng",cursive;font-size:clamp(1.8rem,4vw,2.8rem);text-align:center;margin-bottom:1rem;color:#1a1a1a;letter-spacing:.06em}
+.journey-headline em{font-style:normal;color:#2c3e6b}
+.journey-sub{text-align:center;color:#8a7e6b;font-size:.85rem;margin-bottom:2.5rem;font-family:"Ma Shan Zheng",cursive;letter-spacing:.12em}
+.journey-two-screens{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:768px){.journey-two-screens{grid-template-columns:1fr}}
+.journey-window{border-radius:12px;overflow:hidden;box-shadow:0 4px 30px rgba(44,62,107,0.08);background:#fff;height:70vh;display:flex;flex-direction:column;border:1px solid rgba(44,62,107,0.06)}
+.journey-window-bar{background:#ede8df;padding:12px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(44,62,107,0.08);flex-shrink:0}
+.journey-window-dots{display:flex;gap:6px}.journey-window-dots span{width:10px;height:10px;border-radius:50%}
+.journey-window-title{font-size:11px;color:#8a7e6b;font-weight:400;font-family:"Ma Shan Zheng",cursive;letter-spacing:.08em}
+.journey-chat-area{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:#faf8f4}
+.jchat{max-width:88%}
+.jchat-name{font-size:10px;color:#8a7e6b;margin-bottom:3px;font-weight:600;font-family:"Ma Shan Zheng",cursive;letter-spacing:.08em}
+.jchat-tag{font-size:10px;color:#4a7c9b;font-weight:700;margin-bottom:3px}
+.jchat-msg{padding:10px 14px;border-radius:4px;font-size:13px;line-height:1.7}
+.jchat--host{align-self:flex-start}.jchat--host .jchat-msg{background:#2c3e6b;color:#ede8df}
+.jchat--me{align-self:flex-end}.jchat--me .jchat-msg{background:transparent;color:#1a1a1a;border:1px solid rgba(44,62,107,0.12)}
+.jchat--me .jchat-name{text-align:right}
+.cb{opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .4s ease}
+.opinion-section{padding:5rem 2rem;background:#fff;text-align:center}
+.opinion-inner{max-width:700px;margin:0 auto;position:relative}
+.opinion-deco{font-family:"Ma Shan Zheng",cursive;font-size:clamp(5rem,16vw,10rem);color:rgba(44,62,107,0.035);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;user-select:none;line-height:1}
+.opinion-text{font-family:"Ma Shan Zheng",cursive;font-size:clamp(1.5rem,3.5vw,2.6rem);color:#1a1a1a;line-height:1.5;letter-spacing:.08em;font-weight:400;position:relative;z-index:1}
+.opinion-text .hl{color:#2c3e6b}
+.opinion-from{font-size:.8rem;color:#8a7e6b;margin-top:1rem;letter-spacing:.12em;font-family:"Ma Shan Zheng",cursive}
+.skills{padding:5rem 2rem}
+.skills-inner{max-width:900px;margin:0 auto}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:768px){.skills-grid{grid-template-columns:1fr}}
+.sk-card{border-radius:3px;padding:2rem 1.8rem;position:relative;overflow:hidden;border:1px solid rgba(44,62,107,0.06);transition:transform .3s ease,box-shadow .3s ease;cursor:default}
+.sk-card:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(44,62,107,0.06)}
+.sk-card--light{background:#fff}
+.sk-card--dark{background:#1a1a1a;color:#ede8df}
+.sk-card--dark .sk-tag{color:rgba(255,255,255,0.7)}
+.sk-num{font-family:"Ma Shan Zheng",cursive;font-size:2rem;line-height:1;color:#2c3e6b;opacity:.25;margin-bottom:.5rem}
+.sk-card--dark .sk-num{color:rgba(255,255,255,0.2)}
+.sk-title{font-family:"Ma Shan Zheng",cursive;font-size:1.1rem;margin-bottom:.6rem;letter-spacing:.04em}
+.sk-desc{font-size:.85rem;line-height:1.7;font-weight:300;opacity:.85}
+.sk-tag{display:inline-block;margin-top:.8rem;padding:.15rem .6rem;border:1px solid currentColor;font-size:.65rem;letter-spacing:.06em;font-family:"Ma Shan Zheng",cursive;opacity:.4;margin-right:.4rem;margin-bottom:.3rem}
+.works{padding:5rem 2rem;background:#fff;overflow:hidden}
+.works-scroll{display:flex;gap:16px;overflow-x:auto;padding:1rem 0 1.5rem;scroll-snap-type:x mandatory;max-width:1100px;margin:0 auto}
+.works-scroll::-webkit-scrollbar{height:2px}.works-scroll::-webkit-scrollbar-track{background:rgba(44,62,107,0.04)}.works-scroll::-webkit-scrollbar-thumb{background:rgba(44,62,107,0.12);border-radius:2px}
+.wk-card{flex:0 0 300px;background:#faf8f4;border-radius:3px;padding:2rem 1.5rem;scroll-snap-align:start;cursor:pointer;border:1px solid rgba(44,62,107,0.05);transition:transform .3s ease,box-shadow .3s ease}
+.wk-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(44,62,107,0.05)}
+.wk-tag{display:inline-block;font-size:.65rem;color:#4a7c9b;margin-bottom:.6rem;letter-spacing:.06em;font-family:"Ma Shan Zheng",cursive;opacity:.7}
+.wk-title{font-family:"Ma Shan Zheng",cursive;font-size:1.05rem;margin-bottom:.5rem;letter-spacing:.04em}
+.wk-desc{font-size:.8rem;color:#666;line-height:1.6;font-weight:300}
+.wk-hit{font-size:.7rem;color:#8a7e6b;margin-top:.8rem;font-family:"Ma Shan Zheng",cursive;opacity:.4}
+.modal-overlay{position:fixed;inset:0;background:rgba(26,26,26,0.7);z-index:10000;display:none;justify-content:center;align-items:center;padding:2rem;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal-box{background:#faf8f4;border-radius:6px;max-width:700px;width:100%;max-height:85vh;overflow-y:auto;padding:3rem 2.5rem;position:relative;border:1px solid rgba(44,62,107,0.08);box-shadow:0 30px 80px rgba(0,0,0,0.2)}
+.modal-close{position:absolute;top:1rem;right:1.2rem;background:none;border:none;font-size:1.5rem;color:#8a7e6b;cursor:pointer;font-family:"Ma Shan Zheng",cursive;transition:color .3s}
+.modal-close:hover{color:#1a1a1a}
+.modal-tag{font-size:.7rem;color:#4a7c9b;margin-bottom:.5rem;letter-spacing:.1em;font-family:"Ma Shan Zheng",cursive}
+.modal-title{font-family:"Ma Shan Zheng",cursive;font-size:1.6rem;margin-bottom:1rem;letter-spacing:.05em}
+.modal-body{font-weight:300;font-size:.95rem;line-height:1.9;color:#333;white-space:pre-wrap}
+.contact{background:#1a1a1a;color:#ede8df;padding:5rem 2rem;text-align:center;position:relative}
+.contact::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(44,62,107,0.12),transparent 60%);pointer-events:none}
+.contact-inner{max-width:520px;margin:0 auto;position:relative;z-index:1}
+.contact h2{font-family:"Ma Shan Zheng",cursive;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.5rem;letter-spacing:.1em}
+.contact .sub{font-size:.85rem;opacity:.4;margin-bottom:2.5rem;font-weight:200;letter-spacing:.05em}
+.contact-links{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.contact-links a{color:#ede8df;text-decoration:none;font-size:.9rem;opacity:.55;transition:opacity .3s;letter-spacing:.08em;font-family:"Ma Shan Zheng",cursive;position:relative}
+.contact-links a::after{content:"";position:absolute;bottom:-2px;left:0;width:0;height:1px;background:#4a7c9b;transition:width .3s}
+.contact-links a:hover{opacity:1}.contact-links a:hover::after{width:100%}
+.contact-quote{font-weight:200;font-size:.8rem;opacity:.25;line-height:1.8}
+.contact-seal{width:44px;height:44px;border:1.5px solid rgba(240,237,232,0.15);border-radius:50%;margin:0 auto 1.5rem;display:flex;align-items:center;justify-content:center;font-family:"Ma Shan Zheng",cursive;font-size:.55rem;color:rgba(240,237,232,0.3);letter-spacing:.1em;transition:all .4s}
+.contact-seal:hover{border-color:rgba(240,237,232,0.35);color:rgba(240,237,232,0.5);transform:rotate(-4deg)}
+footer{background:#1a1a1a;color:rgba(240,237,232,0.2);text-align:center;padding:1.5rem;font-size:.7rem;font-weight:200;letter-spacing:.08em;border-top:1px solid rgba(240,237,232,0.03)}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.fade.in{opacity:1;transform:translateY(0)}
+@media(max-width:768px){.sk-card{padding:1.5rem}.wk-card{flex:0 0 260px}.contact-links{gap:1.2rem}.modal-box{padding:2rem 1.5rem}.journey-window{height:60vh}}
+</style>
+</head>
+<body>
+<div class="ink-bg"></div>
+<div class="ink-dot" id="inkDot"></div>
+<section class="hero">
   <div class="hero-center">
     <div class="brush-name" id="brushName"></div>
     <div class="hero-tags">叙事设计师 · 游戏策划 · 文字铸匠</div>
-    <div class="brush-sub">用文字编织世界，用故事连接人心</div>
+    <div class="hero-motto">用文字编织世界，用故事连接人心</div>
   </div>
   <div class="scroll-down"><span>阅卷</span><div class="scroll-line"></div></div>
 </section>
 <section class="journey-section" id="aboutSection">
 <div class="journey-inner">
-  <p class="sec-label fade"><s>行路</s></p>
-  <h2 class="journey-headline fade">从刑侦到叙事，一条<em>不按套路出牌</em>的路</h2>
+  <div class="sec-label fade"><s>行路</s></div>
+  <h2 class="journey-headline fade">从刑侦到叙事，一条不按套路出牌的路</h2>
   <p class="journey-sub fade">—— 笔者与墨言的问答 · 倒叙篇</p>
   <div class="journey-two-screens fade">
     <div class="journey-screen">
@@ -33,17 +135,49 @@
           </div>
           <span class="journey-window-title">笔者 · 问 · 当下</span>
         </div>
-        <div class="journey-chat-area" id="chatArea1">
-          <div class="jchat jchat--host chat-bubble"><div class="jchat-name">✦ 笔者</div><div class="jchat-msg">你现在在做什么？</div></div>
-          <div class="jchat jchat--me chat-bubble"><div class="jchat-name">墨言</div><div class="jchat-msg">在做叙事策划。在台风互娱，负责游戏世界观搭建和碎片化叙事设计</div></div>
-          <div class="jchat jchat--host chat-bubble"><div class="jchat-name">✦ 笔者</div><div class="jchat-tag">2022 - NOW · 台风互娱</div><div class="jchat-msg">世界观搭建听起来挺宏大的，具体做什么？</div></div>
-          <div class="jchat jchat--me chat-bubble"><div class="jchat-name">墨言</div><div class="jchat-msg">构建包含历史、地理、神话体系在内的多维度叙事框架。然后在地图里埋碎片化线索，让玩家自己拼凑出世界真相</div></div>
-          <div class="jchat jchat--me chat-bubble"><div class="jchat-name">墨言</div><div class="jchat-msg">还主导了剧情编辑器的需求设计，深度参与程序和美术的协同</div></div>
-          <div class="jchat jchat--host chat-bubble"><div class="jchat-name">✦ 笔者</div><div class="jchat-msg">这个岗位对叙事能力要求很高吧？</div></div>
-          <div class="jchat jchat--me chat-bubble"><div class="jchat-name">墨言</div><div class="jchat-msg">会写还不够——得懂怎么用技术手段把叙事意图在引擎端完美还原。我经常跟程序说"这里要一个触发点"，跟美术说"这个场景要有前史感"</div></div>
-          <div class="jchat jchat--host chat-bubble"><div class="jchat-name">✦ 笔者</div><div class="jchat-tag">2021 · 瓦哈拉科技</div><div class="jchat-msg">在这之前你在瓦哈拉做主策划？</div></div>
-          <div class="jchat jchat--me chat-bubble"><div class="jchat-name">墨言</div><div class="jchat-msg">对。独立完成了全部核心系统、剧情和文本。两款休闲游戏上架谷歌市场</div></div>
-          <div class="jchat jchat--me chat-bubble"><div class="jchat-name">墨言</div><div class="jchat-msg">主策划就是什么都要管——玩法设计、表格配置、UI、ICON、包装、程序制作…跑通了从文档到产品的全流程</div></div>
+        <div class="journey-chat-area">
+          <div class="jchat jchat--host cb">
+            <div class="jchat-name">✦ 笔者</div>
+            <div class="jchat-msg">你现在在做什么？</div>
+          </div>
+          <div class="jchat jchat--me cb">
+            <div class="jchat-name">墨言</div>
+            <div class="jchat-msg">在做叙事策划。在台风互娱，负责游戏世界观搭建和碎片化叙事设计</div>
+          </div>
+          <div class="jchat jchat--host cb">
+            <div class="jchat-name">✦ 笔者</div>
+            <div class="jchat-tag">2022 - NOW · 台风互娱</div>
+            <div class="jchat-msg">世界观搭建听起来挺宏大的，具体做什么？</div>
+          </div>
+          <div class="jchat jchat--me cb">
+            <div class="jchat-name">墨言</div>
+            <div class="jchat-msg">构建包含历史、地理、神话体系在内的多维度叙事框架。然后在地图里埋碎片化线索，让玩家自己拼凑出世界真相</div>
+          </div>
+          <div class="jchat jchat--me cb">
+            <div class="jchat-name">墨言</div>
+            <div class="jchat-msg">还主导了剧情编辑器的需求设计，深度参与程序和美术的协同</div>
+          </div>
+          <div class="jchat jchat--host cb">
+            <div class="jchat-name">✦ 笔者</div>
+            <div class="jchat-msg">这个岗位对叙事能力要求很高吧？</div>
+          </div>
+          <div class="jchat jchat--me cb">
+            <div class="jchat-name">墨言</div>
+            <div class="jchat-msg">会写还不够——得懂怎么用技术手段把叙事意图在引擎端完美还原</div>
+          </div>
+          <div class="jchat jchat--host cb">
+            <div class="jchat-name">✦ 笔者</div>
+            <div class="jchat-tag">2021 · 瓦哈拉科技</div>
+            <div class="jchat-msg">在这之前你在瓦哈拉做主策划？</div>
+          </div>
+          <div class="jchat jchat--me cb">
+            <div class="jchat-name">墨言</div>
+            <div class="jchat-msg">对。独立完成了全部核心系统、剧情和文本。两款休闲游戏上架谷歌市场</div>
+          </div>
+          <div class="jchat jchat--me cb">
+            <div class="jchat-name">墨言</div>
+            <div class="jchat-msg">主策划就是什么都要管——玩法设计、表格配置、UI、包装、程序制作…跑通了从文档到产品的全流程</div>
+          </div>
         </div>
       </div>
     </div>
@@ -57,118 +191,156 @@
           </div>
           <span class="journey-window-title">笔者 · 问 · 回望</span>
         </div>
-        <div class="journey-chat-area" id="chatArea2">
-          <div class="jchat jchat--host chat-bubble"><div class="jchat-name">✦ 笔者</div><div class="jchat-tag">2020 · 星合互娱</div><div class="jchat-msg">你是怎么进入游戏行业的？</div></div>
-          <div class="jchat jchat--me chat-bubble"><div class="jchat-name">墨言</div><div class="jchat-msg">在星合互娱做SLG游戏策划。完成了第一款游戏的世界观和剧情架构，独立编写全部文本</div></div>
-          <div class="jchat jchat--me chat-bubble"><div class="jchat-name">墨言</div><div class="jchat-msg">还负责了新手引导部分的表达设计，优化玩家体验。也参与了各大主要系统功能</div></div>
-          <div class="jchat jchat--host chat-bubble"><div class="jchat-name">✦ 笔者</div><div class="jchat-msg">从刑侦到游戏，这个跨度挺大的</div></div>
-          <div class="jchat jchat--me chat-bubble"><div class="jchat-name">墨言</div><div class="jchat-msg">是啊，中间还做过三年公益行政。在青翼社区协调居民、志愿者、街道办，学会了跟各种人打交道</div></div>
-          <div class="jchat jchat--me chat-bubble"><div class="jchat-name">墨言</div><div class="jchat-msg">现在回头看，刑侦的逻辑推演、行政的协调沟通、写作的叙事能力——全在游戏策划里用上了</div></div>
-          <div class="jchat jchat--host chat-bubble"><div class="jchat-name">✦ 笔者</div><div class="jchat-tag">2015 · 写作原点</div><div class="jchat-msg">你最早是什么时候开始写作的？</div></div>
-          <div class="jchat jchat--me chat-bubble"><div class="jchat-name">墨言</div><div class="jchat-msg">在榕树下写小说连载，在实体杂志《武侠》发表短篇，还参与过专辑《缘生意转》的歌词编写</div></div>
-          <div class="jchat jchat--me chat-bubble"><div class="jchat-name">墨言</div><div class="jchat-msg">那会儿没想过这些有一天会成为职业。就是觉得——文字能创造世界，这太有意思了</div></div>
-          <div class="jchat jchat--host chat-bubble"><div class="jchat-name">✦ 笔者</div><div class="jchat-msg">所以刑侦专业并不是弯路？</div></div>
-          <div class="jchat jchat--me chat-bubble"><div class="jchat-name">墨言</div><div class="jchat-msg">不是。侦查课教的是逻辑推演——环环相扣的线索、从碎片拼出真相。这跟碎片化叙事本质上是一回事</div></div>
-          <div class="jchat jchat--me chat-bubble"><div class="jchat-name">墨言</div><div class="jchat-msg">条条大路通罗马。只不过我的路拐的弯比较多 😄</div></div>
+        <div class="journey-chat-area">
+          <div class="jchat jchat--host cb">
+            <div class="jchat-name">✦ 笔者</div>
+            <div class="jchat-tag">2020 · 星合互娱</div>
+            <div class="jchat-msg">你是怎么进入游戏行业的？</div>
+          </div>
+          <div class="jchat jchat--me cb">
+            <div class="jchat-name">墨言</div>
+            <div class="jchat-msg">在星合互娱做SLG游戏策划。完成了第一款游戏的世界观和剧情架构，独立编写全部文本</div>
+          </div>
+          <div class="jchat jchat--me cb">
+            <div class="jchat-name">墨言</div>
+            <div class="jchat-msg">还负责了新手引导部分的表达设计，优化玩家体验。也参与了各大主要系统功能</div>
+          </div>
+          <div class="jchat jchat--host cb">
+            <div class="jchat-name">✦ 笔者</div>
+            <div class="jchat-msg">从刑侦到游戏，这个跨度挺大的</div>
+          </div>
+          <div class="jchat jchat--me cb">
+            <div class="jchat-name">墨言</div>
+            <div class="jchat-msg">是啊，中间还做过三年公益行政。在青翼社区协调居民、志愿者、街道办，学会了跟各种人打交道</div>
+          </div>
+          <div class="jchat jchat--me cb">
+            <div class="jchat-name">墨言</div>
+            <div class="jchat-msg">现在回头看，刑侦的逻辑推演、行政的协调沟通、写作的叙事能力——全在游戏策划里用上了</div>
+          </div>
+          <div class="jchat jchat--host cb">
+            <div class="jchat-name">✦ 笔者</div>
+            <div class="jchat-tag">2015 · 写作原点</div>
+            <div class="jchat-msg">你最早是什么时候开始写作的？</div>
+          </div>
+          <div class="jchat jchat--me cb">
+            <div class="jchat-name">墨言</div>
+            <div class="jchat-msg">在榕树下写小说连载，在实体杂志《武侠》发表短篇，还参与过专辑《缘生意转》的歌词编写</div>
+          </div>
+          <div class="jchat jchat--me cb">
+            <div class="jchat-name">墨言</div>
+            <div class="jchat-msg">那会儿没想过这些有一天会成为职业。就是觉得——文字能创造世界，这太有意思了</div>
+          </div>
+          <div class="jchat jchat--host cb">
+            <div class="jchat-name">✦ 笔者</div>
+            <div class="jchat-msg">所以刑侦专业并不是弯路？</div>
+          </div>
+          <div class="jchat jchat--me cb">
+            <div class="jchat-name">墨言</div>
+            <div class="jchat-msg">不是。侦查课教的是逻辑推演——环环相扣的线索、从碎片拼出真相。这跟碎片化叙事本质上是一回事</div>
+          </div>
+          <div class="jchat jchat--me cb">
+            <div class="jchat-name">墨言</div>
+            <div class="jchat-msg">条条大路通罗马。只不过我的路拐的弯比较多 😄</div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </div>
 </section>
-<section class="opinion">
-<div class="oi">
+<section class="opinion-section">
+<div class="opinion-inner">
   <div class="opinion-deco">叙</div>
-  <div class="ot fade"><span class="hl">最会架构世界的人</span><br>是最懂人心的人</div>
-  <p class="of fade">—— 墨言笔记</p>
+  <div class="opinion-text fade"><span class="hl">最会架构世界的人</span><br>是最懂人心的人</div>
+  <p class="opinion-from fade">— 墨言笔记</p>
 </div>
 </section>
 <section class="skills">
-<div class="ski">
+<div class="skills-inner">
   <div class="sec-label fade"><s>所能</s></div>
-  <div class="skg">
-    <div class="skc skc--1 fade">
-      <div class="skc-num">壹</div>
-      <div class="skc-title">文学架构 · 东方幻想语境</div>
-      <div class="skc-desc">实体杂志发表短篇小说，参与出版专辑歌词创作。精准驾驭东方幻想语境，输出具备文学美感且符合商业标准的剧情文本。</div>
-      <div><span class="sk-t">世界架构</span><span class="sk-t">文本量产</span><span class="sk-t">IP叙事</span></div>
+  <div class="skills-grid">
+    <div class="sk-card sk-card--light fade" style="transition-delay:0s">
+      <div class="sk-num">壹</div>
+      <div class="sk-title">文学架构 · 东方幻想语境</div>
+      <div class="sk-desc">实体杂志发表短篇小说，参与出版专辑歌词创作。精准驾驭东方幻想语境，输出具备文学美感且符合商业标准的剧情文本。</div>
+      <div><span class="sk-tag">世界架构</span><span class="sk-tag">文本量产</span><span class="sk-tag">IP叙事</span></div>
     </div>
-    <div class="skc skc--2 fade">
-      <div class="skc-num">貳</div>
-      <div class="skc-title">侦查级逻辑架构</div>
-      <div class="skc-desc">刑事侦查技术背景赋予的逻辑推演能力。环环相扣的线索设计，确保剧情不仅动人，更合理。多线叙事如同侦破案件。</div>
-      <div><span class="sk-t">逻辑推演</span><span class="sk-t">多线叙事</span><span class="sk-t">任务链</span></div>
+    <div class="sk-card sk-card--dark fade" style="transition-delay:0.1s">
+      <div class="sk-num">貳</div>
+      <div class="sk-title">侦查级逻辑架构</div>
+      <div class="sk-desc">刑事侦查技术背景赋予的逻辑推演能力。环环相扣的线索设计，确保剧情不仅动人，更合理。多线叙事如同侦破案件。</div>
+      <div><span class="sk-tag">逻辑推演</span><span class="sk-tag">多线叙事</span><span class="sk-tag">任务链</span></div>
     </div>
-    <div class="skc skc--2 fade" style="transition-delay:.1s">
-      <div class="skc-num">叁</div>
-      <div class="skc-title">开放世界叙事</div>
-      <div class="skc-desc">《荒野之息》999+小时玩家。《血源诅咒》《刺客信条》全成就。对环境叙事与碎片化叙事有深刻的实战理解。</div>
-      <div><span class="sk-t">环境叙事</span><span class="sk-t">碎片化叙事</span><span class="sk-t">开放世界</span></div>
+    <div class="sk-card sk-card--dark fade" style="transition-delay:0s">
+      <div class="sk-num">叁</div>
+      <div class="sk-title">开放世界叙事</div>
+      <div class="sk-desc">《荒野之息》999+小时玩家。《血源诅咒》《刺客信条》全成就。对环境叙事与碎片化叙事有深刻的实战理解。</div>
+      <div><span class="sk-tag">环境叙事</span><span class="sk-tag">碎片化叙事</span><span class="sk-tag">开放世界</span></div>
     </div>
-    <div class="skc skc--1 fade" style="transition-delay:.1s">
-      <div class="skc-num">肆</div>
-      <div class="skc-title">AI工具赋能</div>
-      <div class="skc-desc">熟练使用AI工具辅助创作，能完整使用vibecoding搭建所需工具。从程序到美术，确保叙事意图在技术端不打折扣。</div>
-      <div><span class="sk-t">AI赋能</span><span class="sk-t">管线搭建</span><span class="sk-t">协同执行</span></div>
+    <div class="sk-card sk-card--light fade" style="transition-delay:0.1s">
+      <div class="sk-num">肆</div>
+      <div class="sk-title">AI工具赋能</div>
+      <div class="sk-desc">熟练使用AI工具辅助创作，能完整使用vibecoding搭建所需工具。从程序到美术，确保叙事意图在技术端不打折扣。</div>
+      <div><span class="sk-tag">AI赋能</span><span class="sk-tag">管线搭建</span><span class="sk-tag">协同执行</span></div>
     </div>
   </div>
 </div>
 </section>
 <section class="works">
   <div class="sec-label fade"><s>文风</s></div>
-  <div class="ws" id="worksScroll">
-    <div class="wc" onclick="openModal(0)">
-      <div class="wc-tag">都市 · 自传</div>
-      <div class="wc-title">酒吧调酒师的夜晚</div>
-      <div class="wc-desc">从调酒师到清洁工，一个人的夜晚酒吧</div>
-      <div class="wc-hit">点击阅读 →</div>
+  <div class="works-scroll" id="worksScroll">
+    <div class="wk-card" onclick="openModal(0)">
+      <div class="wk-tag">都市 · 自传</div>
+      <div class="wk-title">酒吧调酒师的夜晚</div>
+      <div class="wk-desc">从调酒师到清洁工，一个人的夜晚酒吧</div>
+      <div class="wk-hit">点击阅读 →</div>
     </div>
-    <div class="wc" onclick="openModal(1)">
-      <div class="wc-tag">日式 · 怪谈</div>
-      <div class="wc-title">公平的代價</div>
-      <div class="wc-desc">用生命作为代价的交易</div>
-      <div class="wc-hit">点击阅读 →</div>
+    <div class="wk-card" onclick="openModal(1)">
+      <div class="wk-tag">日式 · 怪谈</div>
+      <div class="wk-title">公平的代價</div>
+      <div class="wk-desc">用生命作为代价的交易</div>
+      <div class="wk-hit">点击阅读 →</div>
     </div>
-    <div class="wc" onclick="openModal(2)">
-      <div class="wc-tag">仿古龙 · 武侠</div>
-      <div class="wc-title">江南雨密</div>
-      <div class="wc-desc">乌篷船上的茶汤，撑船不到三天的船夫</div>
-      <div class="wc-hit">点击阅读 →</div>
+    <div class="wk-card" onclick="openModal(2)">
+      <div class="wk-tag">仿古龙 · 武侠</div>
+      <div class="wk-title">江南雨密</div>
+      <div class="wk-desc">乌篷船上的茶汤，撑船不到三天的船夫</div>
+      <div class="wk-hit">点击阅读 →</div>
     </div>
-    <div class="wc" onclick="openModal(3)">
-      <div class="wc-tag">分镜 · 剧本</div>
-      <div class="wc-title">都市的灵魂</div>
-      <div class="wc-desc">城市夜空的独白，万家灯火的空虚</div>
-      <div class="wc-hit">点击阅读 →</div>
+    <div class="wk-card" onclick="openModal(3)">
+      <div class="wk-tag">分镜 · 剧本</div>
+      <div class="wk-title">都市的灵魂</div>
+      <div class="wk-desc">城市夜空的独白，万家灯火的空虚</div>
+      <div class="wk-hit">点击阅读 →</div>
     </div>
-    <div class="wc" onclick="openModal(4)">
-      <div class="wc-tag">蒸汽朋克</div>
-      <div class="wc-title">新元历168年</div>
-      <div class="wc-desc">退役军人的机械臂与战后生活</div>
-      <div class="wc-hit">点击阅读 →</div>
+    <div class="wk-card" onclick="openModal(4)">
+      <div class="wk-tag">蒸汽朋克</div>
+      <div class="wk-title">新元历168年</div>
+      <div class="wk-desc">退役军人的机械臂与战后生活</div>
+      <div class="wk-hit">点击阅读 →</div>
     </div>
-    <div class="wc" onclick="openModal(5)">
-      <div class="wc-tag">废土 · 科幻</div>
-      <div class="wc-title">第五太阳纪</div>
-      <div class="wc-desc">核冷季后的联邦，新人类与旧傲慢</div>
-      <div class="wc-hit">点击阅读 →</div>
+    <div class="wk-card" onclick="openModal(5)">
+      <div class="wk-tag">废土 · 科幻</div>
+      <div class="wk-title">第五太阳纪</div>
+      <div class="wk-desc">核冷季后的联邦，新人类与旧傲慢</div>
+      <div class="wk-hit">点击阅读 →</div>
     </div>
-    <div class="wc" onclick="openModal(6)">
-      <div class="wc-tag">仙侠 · 古风</div>
-      <div class="wc-title">不归山</div>
-      <div class="wc-desc">进山寻秘藏的官差，与十五六岁的神秘少年</div>
-      <div class="wc-hit">点击阅读 →</div>
+    <div class="wk-card" onclick="openModal(6)">
+      <div class="wk-tag">仙侠 · 古风</div>
+      <div class="wk-title">不归山</div>
+      <div class="wk-desc">进山寻秘藏的官差，与十五六岁的神秘少年</div>
+      <div class="wk-hit">点击阅读 →</div>
     </div>
-    <div class="wc" onclick="openModal(7)">
-      <div class="wc-tag">歌词 · 古风</div>
-      <div class="wc-title">风吹皱了江南</div>
-      <div class="wc-desc">十里长街走马，隔花见秋千</div>
-      <div class="wc-hit">点击阅读 →</div>
+    <div class="wk-card" onclick="openModal(7)">
+      <div class="wk-tag">歌词 · 古风</div>
+      <div class="wk-title">风吹皱了江南</div>
+      <div class="wk-desc">十里长街走马，隔花见秋千</div>
+      <div class="wk-hit">点击阅读 →</div>
     </div>
   </div>
 </section>
-<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
-  <div class="modal-box" id="modalBox">
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target.id==='modalOverlay')closeModal()">
+  <div class="modal-box">
     <button class="modal-close" onclick="closeModal()">✕</button>
     <div class="modal-tag" id="modalTag"></div>
     <div class="modal-title" id="modalTitle"></div>
@@ -176,51 +348,37 @@
   </div>
 </div>
 <section class="contact">
-  <div class="ci">
-    <div class="seal">叙</div>
-    <h2 class="fade">以笔会友</h2>
-    <p class="sub fade">每一行字，都是一个世界的入口</p>
-    <div class="cl fade">
-      <a href="mailto:wangzhongnan@example.com">📮 邮件</a>
-      <a href="#" target="_blank" rel="noopener">📕 小红书</a>
-      <a href="#" target="_blank" rel="noopener">📖 公众号</a>
-    </div>
-    <p class="cq fade">"文章本天成，妙手偶得之。"<br>—— 陆游</p>
+<div class="contact-inner">
+  <div class="contact-seal">叙</div>
+  <h2 class="fade">以笔会友</h2>
+  <p class="sub fade">每一行字，都是一个世界的入口</p>
+  <div class="contact-links fade">
+    <a href="mailto:wangzhongnan@example.com">📮 邮件</a>
+    <a href="#" target="_blank" rel="noopener">📕 小红书</a>
+    <a href="#" target="_blank" rel="noopener">📖 公众号</a>
   </div>
+  <p class="contact-quote fade">“文章本天成，妙手偶得之。”<br>—— 陆游</p>
+</div>
 </section>
 <footer><p>© 2026 墨言 · 以文字织世界，以叙事渡人心</p></footer>
 <script>
-var worksData = [
-  {tag:"都市 · 自传",title:"酒吧调酒师的夜晚",body:"当我在整理这个资料的时候，我从来没有想过会把它以文字的形式记录下来。如果是说起因，大概就是我太闲了，晚上在酒吧兼职调酒师的时候，那些形形色色的客人和我说的那些或真或幻的故事。故事的真假，我可不知道，真真假假就让看客来评论吧。\n\n白天上班的时候睡太少了，晚上打工的时候免不了犯困，打着呵欠擦着杯子。也不是周末，酒吧里也没有太多的人，更没有人坐在吧台，三三两两坐在卡座里，男男女女窃窃私语。我乐得清闲，打着呵欠准备调一杯巴西阳光来提神。\n\n我打开龙舌兰的瓶子，肆无忌惮的往方口杯中倒出了超过了double的分量，拿出老板想着省钱买的快过期的橙汁兑上。杯子刚刚放下，还没来得及喝上一口，就听见了角落里那桌客人叫我过去点单。这老板也是，为了省钱晚上就我一个人在忙前忙后，从调酒师到清洁小工都是我，还就一份工资，抠门。"}
-  ,{tag:"日式 · 怪谈",title:"公平的代價",body:"公平对你来说只是最真实的残忍。\n\n\x27十分之一的生命。我并不相信一切都有什么固定的价值，但是这不妨碍我用我的标准来恒定代价。\x27姜恒听着面前这个男人说的几乎是勒索般的话，脸涨成铁青却不妨碍这个男子点着烟，摆弄着面前的茶具。\n\n\x27你听着，我看不出你是何方神圣。但是你知道你刚刚说出的词是什么吗？\x27姜恒虽然在走进这家店前听闻过关于这家店的\x27传说\x27，但是自称来过这家店的人都说了类似的话：\n\x27它能帮你解决一切问题。\x27\n\x27你支付不起却不得不支付的价格。\x27\n\n姜恒现在才知道这个代价是，生命。\n\n\x27别乱想了，\x27面前这个男人又点燃了一根烟，\x27我又不是恶魔。我只收现金和生命，不过只是你一穷二白，你能给我的除了生命还有什么呢。\x27飘飘然的笑意让姜恒有点无所适从，这个男人的语气并不像是谈一场交易。"}
-  ,{tag:"仿古龙 · 武侠",title:"江南雨密",body:"很多年前，你决定行走在这世间，你素衫白衣，你茕茕孑立。\n\n小白举着伞从在落雨的屋檐下走着，江南的雨季总是又绵又密，好似天边织碎了的布，山风一晃，斜斜盖下。\n\n翠稍越淋越绿，雨越大，淋湿了飞檐下的小白。\n\n城中环水，乌篷船沿着岸边漂着。岸边的船夫呼喝着，\x27客家，避雨吗？\x27\n\n小白上船进了乌篷，红泥小炉焙着碳，船家渡着船就进了桥洞，雨声远了一些，也空了一些。\n\n船夫解了蓑衣，在炉子上坐了一壶水。靠在手臂上望向了外面的雨幕。\n\n小白看着船头的水花，心里却想着，\x27这江南的雨真是密啊。\x27\n\n\x27这江南的雨真密啊。\x27船夫轻声说道。火炉上的水也开了，冲了碗茶汤递给小白。接过茶汤的小白，问着：\n\n\x27船夫，你在这撑船多久了？\x27\n\n\x27不到三天。\x27船夫的脸笼在茶汤的白气中，\x27有点无聊，试试这种生活。\x27"}
-  ,{tag:"分镜 · 剧本",title:"都市的灵魂",body:"\u4e00\u3001\n城市夜空，高楼耸立，不夜的天幕下，城市灯光星星点点，遮蔽了天上的月与星辰。\n\n旁白："这大概就是都市的灵魂，它空洞又丰富，它残忍又虚幻，它给予每个人所要又剥夺着每个人。它美好的万家灯火，空虚的忙碌街头，能互相慰藉的只有彼此的心灵。"\n\n\u4e8c\u3001\n都市高楼之中，没有开灯，室内物件随意的摆放着，茶几上搁着落尘的奖杯，唯有一面落地窗透光，窗外明明暗暗，屋内只能看得见书桌上的屏幕发出光芒。\n\n旁白："你问我是谁？我也只是这个城市中的一粒沙。"\n\n\u4e09\u3001\n光线晦明晦暗，不将就的桌面上摆着杯子和手办，领带也都是随意挂在一角，电脑屏幕上闪烁着光。电脑椅子移开，斜斜在一边。\n\n\u56db\u3001\n男主在玻璃落地窗前伸懒腰，墙上的钟分钟和时钟都重合在了12点的方向。\n\n旁白："对了，你问我是谁？""}
-  ,{tag:"蒸汽朋克",title:"新元历168年",body:"\u73b0\u5728\u4e3a\u60a8\u62a5\u65f6\uff0c\u65b0\u5143\u5386168\u5e743\u67082\u65e5\u65e97\u70b959\u5206\u3002\n\n漆黑的屋子里，床头柜上的闹钟响起。电子合成音的女声向这个屋子里唯一的生物宣布着时间，床头也伸出了一只手，重重拍打在闹钟顶端，不让闹钟接着发出任何声音。\n\n床上的人，撑起半个身子，一片黑暗中只有右臂位置上散发着萤蓝色光，勾勒出一个弯着背的男性影子发出类似于风箱拉动一般的呼吸声，漫长沉重的要将房间里的空气都抽入肺部一样。\n\n"咳咳咳……"\n\n钱塘从床上起来，在黑暗中绕过一地的垃圾拉开窗帘，水龙头哗哗哗流着水，窗外一片灰色的天空，一捧水浇在脸上，凉气刺激的钱塘又止不住的咳了起来。\n\n"咳咳咳……"\n\n钱塘一边咳一边看着镜中的自己，与黑色右瞳不一致的蓝色左瞳，还有右手上因为没有好好保养失去了光泽的传动机械臂。在结束战争退役后一年，基本就没有好好保养过了。\n\n靠着退役后政府发的补贴，想要保养机械臂基本是不可能的事情，更别说是军方制的机械臂。以至于现在这条机械臂就和得了帕金森一样，刷牙的时候都在颤抖着。"}
-  ,{tag:"废土 · 科幻",title:"第五太阳纪",body:"在旧记事中，古玛雅文明将时间分为了一个又一个的太阳纪，天灾、瘟疫、永夜、地变，一个又一个漫长的文明就这么陨落在了未知的时间线中。\n\n谁也都没有想到第五太阳纪毁灭在了人类的傲慢之中。但是这其实是一句废话，哪有不傲慢的人类。\n\n从第一颗核弹落下的瞬间，人类就已经走上了不能回头的绝命之路。漫长的核冷季，万物枯死，天地蒙尘，残垣中寂寥无声。人类使用着自己并不能掌握的神兵摧毁着自己的世界，拉响了这一场长达五十年的自残战争，摧毁掉了本是战争的目的的金钱、资源，顺手也带走了以亿为单位的卑贱生命。\n\n百年后，最后残余的人类为了最后的本能：生存和繁衍，集结在了一起，建立了最后的帝国：联邦。但是饱受核污染的人类身体和技能上已经开始了各种各样的变异，为了区别他们和核战前的人类，他们自称为新人类。\n\n这就是傲慢，用一个称呼来再一次划分了生命贵贱的傲慢。\n\n新纪年187年，生态仿生为夏季，早上8点。\n我叫绛流，性别男，一名新人类。"}
-  ,{tag:"仙侠 · 古风",title:"不归山",body:"云烟中，群山青翠，即使日出也刺不破环绕山腰扶摇而上的烟气，外来人叫这里不归山。如同这个名字一样，山外的人从来不敢踏入这片山，就如同不能摸老虎的屁股，不能吃陌生人的东西一样，化为了常识，没有那么多的好奇，也不知道山里到底有什么。只是这座山的云烟就像是根线，固定在了地上了，从不往前移动也不往后。危险就像是这座山的标签。\n\n响午时刻，墨矢走在不归山上，背后的筐子里堆着几根柴火，云雾如影随形，可墨矢的注意力只放在地上，看着有没有松枝和枯木，这些百年的大树可是不能说砍就砍的。\n\n就这么一低头的功夫，就看见有三双鞋出现在了视线里，穿着干练的短袍，脚上还是官靴。\n\n墨矢迷惑的看着前面几个大汉，看着他们腰间配的刀。走在最前面大汉蹲下来，板着脸对着墨矢，"小娃，你是哪里人啊？"\n\n"我？就是不归山人啊。"\n\n大汉顿时大喜，背在背后的手马上比了一个手势让另外两个人噤声不要吓着了小孩。\n\n"我们迷路了，那你可以带我去村子里讨口水行吗？喏，你带我去，我就送腰上这把刀。"\n\n墨矢并没有接话，而是话锋一转，"你们进这不归山干什么？莫不成是找那谁都找不到的秘藏？"\n\n为首大汉见被撞破，才知这糖衣是不成了，转手想去拔刀。却见一片飞红。\n\n领头人从来不知道自己的刀这么凌厉，视线就开始天旋地转，身体还保持着蹲着的姿势，腰间的刀鞘已经空了。直到头落下，视线里的最后一个画面，他看见那个少年手中握着他的刀，刀上滴着他的血。\n\n"若你不拔刀，我把你们送出去又有何难？"\n\n苍夜繁星，极目远眺长安净是一片待兴的模样，唐高宗锋毫一挥定下武德开元。"}
-  ,{tag:"歌词 · 古风",title:"风吹皱了江南",body:"风吹皱了江南 书生执笔绘扇\n天色淡 渐渐染透青衫\n纸鸢拟作彩鸾 线断落她纸伞\n点落涟漪一瓣\n\n不辨暮色重山 云霞花树相欢\n泉东南 拨流水 作琴弹\n清阴多添倦懒 客来只称未还\n醒 落花衣襟沾\n\n念及初见 雪深惊鸿来\n梅花相似 一刹流云散\n天风浩然 却情何来哉\n如何意会言传\n\n十里长街走马 隔花见秋千\n九重回廊擦肩 又寻而不见\n八声甘州浅唱 宜珠玉山野\n意动提笔赋长句 七言\n\n六一亭上怀古 烹泉浮新叶\n三五各掌花灯 盈盈各眉眼\n二十四桥明月 不若此时节\n微雨小桥 燕将旧巢念 又年"}];
-function openModal(idx) {
-  var d = worksData[idx];
-  document.getElementById("modalTag").textContent = d.tag;
-  document.getElementById("modalTitle").textContent = d.title;
-  document.getElementById("modalBody").textContent = d.body;
-  document.getElementById("modalOverlay").classList.add("open");
-  document.body.style.overflow = "hidden";
-}
-function closeModal() {
-  document.getElementById("modalOverlay").classList.remove("open");
-  document.body.style.overflow = "";
-}
-function closeModalOutside(e) {
-  if (e.target.id === "modalOverlay") closeModal();
-}
-document.addEventListener("keydown", function(e) {
-  if (e.key === "Escape") closeModal();
-});
-(function(){var el=document.getElementById("brushName");if(!el)return;var n="\u58a8\u8a00",h="";for(var i=0;i<n.length;i++){h+="<span class=\\"char\\" style=\\"animation-delay:"+(i*0.4+0.3)+"s\\">"+n[i]+"</span>";}el.innerHTML=h;requestAnimationFrame(function(){el.querySelectorAll(".char").forEach(function(c){c.classList.add("r");});});})();
-(function(){var sec=document.getElementById("aboutSection");if(!sec)return;var bbs=sec.querySelectorAll(".chat-bubble");if(bbs.length){bbs.forEach(function(b,i){setTimeout(function(){b.style.opacity="1";b.style.transform="translateY(0) scale(1)";},i*120);});}})();
-(function(){var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add("in");});},{threshold:.15,rootMargin:"0px 0px -50px 0px"});document.querySelectorAll(".fade").forEach(function(el){obs.observe(el);});})();
-(function(){var dot=document.getElementById("inkDot");if(!dot)return;var mx=0,my=0,gx=0,gy=0;document.addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY;});function anim(){gx+=(mx-gx)*0.06;gy+=(my-gy)*0.06;dot.style.left=gx+"px";dot.style.top=gy+"px";requestAnimationFrame(anim);}anim();})();
+var worksData=[
+  {tag:"都市 · 自传",title:"酒吧调酒师的夜晚",body:"当我在整理这个资料的时候,我从来没有想过会把它以文字的形式记录下来。如果是说起因,大概就是我太闲了,晚上在酒吧兼职调酒师的时候,那些形形色色的客人和我说的那些或真或幻的故事。故事的真假,我可不知道,真真假假就让看客来评论吧。\n\n白天上班的时候睡太少了,晚上打工的时候免不了犯困,打着呵欠擦着杯子。也不是周末,酒吧里也没有太多的人,更没有人坐在吧台,三三两两坐在卡座里,男男女女窃窃私语。我乐得清闲,打着呵欠准备调一杯巴西阳光来提神。"},
+  {tag:"日式 · 怪谈",title:"公平的代價",body:"公平对你来说只是最真实的残忍。「十分之一的生命。我并不相信一切都有什么固定的价值,但是这不妨碍我用我的标准来恒定代价。」姜恒听着面前这个男人说的几乎是勒索般的话,脸涨成铁青却不妨碍这个男子点着烟,摆弄着面前的茶具。「你听着,我看不出你是何方神圣。但是你知道你刚刚说出的词是什么吗？」「它能帮你解决一切问题。」「你支付不起却不得不支付的价格。」姜恒现在才知道这个代价是,生命。"},
+  {tag:"仿古龙 · 武侠",title:"江南雨密",body:"很多年前,你决定行走在这世间,你素衫白衣,你茕茕孑立。小白举着伞从在落雨的屋檐下走着,江南的雨季总是又绵又密,好似天边织碎了的布。城中环水,乌篷船沿着岸边漂着。岸边的船夫呼喝着,「客家,避雨吗？」小白上船进了乌篷,红泥小炉焙着碳,船家渡着船就进了桥洞。船夫解了蓑衣,在炉子上坐了一壶水。「船夫,你在这撑船多久了？」「不到三天。」船夫的脸笼在茶汤的白气中,「有点无聊,试试这种生活。」"},
+  {tag:"分镜 · 剧本",title:"都市的灵魂",body:"一、城市夜空,高楼耸立,不夜的天幕下,城市灯光星星点点,遮蔽了天上的月与星辰。旁白:「这大概就是都市的灵魂,它空洞又丰富,它残忍又虚幻,它给予每个人所要又剥夺着每个人。」二、都市高楼之中,没有开灯,室内物件随意的摆放着,茶几上搁着落尘的奖杯,唯有一面落地窗透光。旁白:「你问我是谁？我也只是这个城市中的一粒沙。」"},
+  {tag:"蒸汽朋克",title:"新元历168年",body:"「现在为您报时,新元历168年3月2日早7点59分。」漆黑的屋子里,床头柜上的闹钟响起。电子合成音的女声向这个屋子里唯一的生物宣布着时间。床上的人,撑起半个身子,一片黑暗中只有右臂位置上散发着萤蓝色光。「咳咳咳……」钱塘从床上起来,在黑暗中绕过一地的垃圾拉开窗帘,水龙头哗哗哗流着水,窗外一片灰色的天空,一捧水浇在脸上,凉气刺激的钱塘又止不住的咳了起来。"},
+  {tag:"废土 · 科幻",title:"第五太阳纪",body:"在旧记事中,古玛雅文明将时间分为了一个又一个的太阳纪,天灾、瘟疫、永夜、地变,一个又一个漫长的文明就这么陨落在了未知的时间线中。第五太阳纪毁灭在了人类的傲慢之中。从第一颗核弹落下的瞬间,人类就已经走上了不能回头的绝命之路。百年后,最后残余的人类为了最后的本能——生存和繁衍——集结在了一起,建立了最后的帝国:联邦。"},
+  {tag:"仙侠 · 古风",title:"不归山",body:"云烟中,群山青翠,即使日出也刺不破环绕山腰扶摇而上的烟气,外来人叫这里不归山。响午时刻,墨矢走在不归山上,背后的筐子里堆着几根柴火,云雾如影随形。就这么一低头的功夫,就看见有三双鞋出现在了视线里。「小娃,你是哪里人啊？」「我？就是不归山人啊。」「若你不拔刀,我把你们送出去又有何难？」苍夜繁星,极目远眺长安净是一片待兴的模样。"},
+  {tag:"歌词 · 古风",title:"风吹皱了江南",body:"风吹皱了江南 书生执笔绘扇\n天色淡 渐渐染透青衫\n纸鸢拟作彩鸾 线断落她纸伞\n点落涟漪一瓣\n\n不辨暮色重山 云霞花树相欢\n泉东南 拨流水 作琴弹\n清阴多添倦懒 客来只称未还\n醒 落花衣襟沾\n\n十里长街走马 隔花见秋千\n九重回廊擦肩 又寻而不见\n八声甘州浅唱 宜珠玉山野\n意动提笔赋长句 七言"}
+];
+function openModal(i){var d=worksData[i];document.getElementById('modalTag').textContent=d.tag;document.getElementById('modalTitle').textContent=d.title;document.getElementById('modalBody').textContent=d.body;document.getElementById('modalOverlay').classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+(function(){var el=document.getElementById('brushName');if(!el)return;var n='墨言',h='';for(var i=0;i<n.length;i++){h+='<span class=\"char\" style=\"animation-delay:'+(i*0.4+0.3)+'s\">'+n[i]+'</span>';}el.innerHTML=h;requestAnimationFrame(function(){el.querySelectorAll('.char').forEach(function(c){c.classList.add('r');});});})();
+(function(){var bbs=document.querySelectorAll('#aboutSection .cb');if(bbs.length){bbs.forEach(function(b,i){setTimeout(function(){b.style.opacity='1';b.style.transform='translateY(0)';},i*120);});}})();
+(function(){var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.15,rootMargin:'0px 0px -50px 0px'});document.querySelectorAll('.fade').forEach(function(el){obs.observe(el);});})();
+(function(){var dot=document.getElementById('inkDot');if(!dot)return;var mx=0,my=0,gx=0,gy=0;document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;});function anim(){gx+=(mx-gx)*0.06;gy+=(my-gy)*0.06;dot.style.left=gx+'px';dot.style.top=gy+'px';requestAnimationFrame(anim);}anim();})();
 </script>
 </body>
 </html>
