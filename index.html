@@ -8,329 +8,126 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@200;400;600;700;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:"Noto Serif SC",serif;color:#1a1a1a;background:#f5f2eb;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-::selection{background:#2c3e6b;color:#f5f2eb}
-.ink-dot{position:fixed;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(44,62,107,0.07) 0%,transparent 70%);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);opacity:0;transition:opacity .5s}
-body:hover .ink-dot{opacity:1}
-section{position:relative;overflow:hidden}
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#f5f2eb;padding:2rem;position:relative}
-.hero-wash{position:absolute;inset:0;pointer-events:none}
-.hero-wash .w{position:absolute;border-radius:50%;filter:blur(80px);opacity:0}
-.hero-wash .w:nth-child(1){width:500px;height:500px;top:-20%;left:-10%;background:radial-gradient(circle,rgba(44,62,107,0.06),transparent);animation:washDrift 10s ease-in-out infinite}
-.hero-wash .w:nth-child(2){width:350px;height:350px;bottom:-10%;right:-5%;background:radial-gradient(circle,rgba(74,124,155,0.04),transparent);animation:washDrift 8s ease-in-out infinite 2s}
-.hero-wash .w:nth-child(3){width:250px;height:250px;top:50%;left:60%;background:radial-gradient(circle,rgba(44,62,107,0.04),transparent);animation:washDrift 12s ease-in-out infinite 4s}
-@keyframes washDrift{0%,100%{opacity:0;transform:scale(.8) translateY(10px)}50%{opacity:1;transform:scale(1.3) translateY(-10px)}}
-.hero-center{text-align:center;position:relative;z-index:1}
-.brush-name{font-family:"Ma Shan Zheng",cursive;font-size:clamp(5rem,16vw,12rem);color:#1a1a1a;line-height:1;letter-spacing:.08em;position:relative;display:inline-block}
-.brush-name::after{content:"";position:absolute;bottom:.08em;left:-3%;width:0;height:.025em;background:#2c3e6b;transition:width .8s cubic-bezier(.22,1,.36,1)}
-.brush-name:hover::after{width:106%}
-.char{display:inline-block;opacity:0;transform:translateY(20px)}
-.char.r{animation:brushIn .7s cubic-bezier(.22,1,.36,1) forwards}
-@keyframes brushIn{0%{opacity:0;transform:translateY(20px) scale(1.08)}100%{opacity:1;transform:translateY(0) scale(1)}}
-.brush-sub{font-family:"Ma Shan Zheng",cursive;font-size:clamp(1rem,2.5vw,1.6rem);color:#4a7c9b;margin-top:.8rem;letter-spacing:.2em;opacity:0;animation:fadeUp 1s ease 1.8s forwards}
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.scroll-down{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2;color:#8a7e6b;font-size:.7rem;font-family:"Ma Shan Zheng",cursive;letter-spacing:.15em;opacity:.5}
-.scroll-line{width:1px;height:36px;background:linear-gradient(#8a7e6b,transparent);animation:scrollInk 2s ease-in-out infinite}
-@keyframes scrollInk{0%,100%{opacity:.2;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.4)}}
-.sec-label{text-align:center;margin-bottom:2rem}
-.sec-label s{font-family:"Ma Shan Zheng",cursive;font-size:.85rem;color:#8a7e6b;letter-spacing:.3em;position:relative}
-.sec-label s::before,.sec-label s::after{content:"\2014\2014";color:rgba(44,62,107,0.15);margin:0 .6em;font-size:.7rem}
-.journey{padding:5rem 2rem;background:#f5f2eb}
-.ji{max-width:1100px;margin:0 auto}
-.journey h2{font-family:"Ma Shan Zheng",cursive;font-size:clamp(1.8rem,4vw,2.8rem);text-align:center;margin-bottom:.6rem;letter-spacing:.06em;color:#1a1a1a}
-.journey h2 em{font-style:normal;color:#2c3e6b}
-.journey .sub{text-align:center;color:#8a7e6b;font-size:.8rem;font-family:"Ma Shan Zheng",cursive;letter-spacing:.12em;margin-bottom:2.5rem}
-.cg{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-@media(max-width:768px){.cg{grid-template-columns:1fr}}
-.cp{border-radius:6px;overflow:hidden;box-shadow:0 2px 20px rgba(44,62,107,0.06);background:#fff;height:65vh;display:flex;flex-direction:column;border:1px solid rgba(44,62,107,0.06)}
-.cb{background:#ede8df;padding:10px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(44,62,107,0.06);flex-shrink:0}
-.cd{width:8px;height:8px;border-radius:50%}
-.cbt{font-size:11px;color:#8a7e6b;font-family:"Ma Shan Zheng",cursive;letter-spacing:.05em}
-.cca{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:6px;background:#faf8f4}
-.b{max-width:88%}
-.b-n{font-size:9px;color:#8a7e6b;margin-bottom:2px;font-family:"Ma Shan Zheng",cursive;letter-spacing:.05em}
-.b-t{font-size:9px;color:#4a7c9b;font-weight:600;margin-bottom:2px}
-.b-m{padding:8px 13px;border-radius:3px;font-size:13px;line-height:1.7;font-weight:300}
-.b--l{align-self:flex-start}
-.b--l .b-m{background:#2c3e6b;color:#ede8df}
-.b--r{align-self:flex-end}
-.b--r .b-m{background:transparent;color:#1a1a1a;border:1px solid rgba(44,62,107,0.12)}
-.b--r .b-n{text-align:right}
-.bb{opacity:0;transform:translateY(10px)}
-.bb.s{animation:bubIn .5s ease forwards}
-@keyframes bubIn{to{opacity:1;transform:translateY(0)}}
-.opinion{padding:5rem 2rem;background:#fff;text-align:center}
-.oi{max-width:660px;margin:0 auto;position:relative}
-.opinion-deco{font-family:"Ma Shan Zheng",cursive;font-size:clamp(5rem,16vw,10rem);color:rgba(44,62,107,0.035);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;user-select:none;line-height:1}
-.ot{font-family:"Ma Shan Zheng",cursive;font-size:clamp(1.5rem,3.5vw,2.6rem);color:#1a1a1a;line-height:1.5;letter-spacing:.08em;font-weight:400;position:relative;z-index:1}
-.ot .hl{color:#2c3e6b}
-.of{font-size:.8rem;color:#8a7e6b;margin-top:1rem;letter-spacing:.12em;font-family:"Ma Shan Zheng",cursive}
-.projects{padding:5rem 2rem;background:#f5f2eb}
-.pi{max-width:860px;margin:0 auto}
-.pg{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-@media(max-width:768px){.pg{grid-template-columns:1fr}}
-.pc{border-radius:3px;padding:2.5rem 2rem;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;cursor:default;transition:transform .4s ease,box-shadow .4s ease;text-decoration:none;color:inherit;border:1px solid rgba(44,62,107,0.06)}
-.pc:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(44,62,107,0.06)}
-.pc--1{background:#fff}
-.pc--2{background:#1a1a1a;color:#ede8df}
-.pc-bg{font-family:"Ma Shan Zheng",cursive;font-size:clamp(4rem,10vw,8rem);position:absolute;top:1rem;right:1.2rem;color:rgba(44,62,107,0.04);line-height:1;pointer-events:none}
-.pc--2 .pc-bg{color:rgba(255,255,255,0.04)}
-.pc-body{position:relative;z-index:1}
-.pc-icon{font-size:1.8rem;margin-bottom:.8rem}
-.pc-title{font-family:"Ma Shan Zheng",cursive;font-size:1.3rem;margin-bottom:.6rem;letter-spacing:.05em;font-weight:400}
-.pc-desc{font-weight:200;font-size:.9rem;line-height:1.6;opacity:.8}
-.pc-tag{display:inline-block;margin-top:1rem;padding:.2rem .7rem;border:1px solid currentColor;font-size:.7rem;letter-spacing:.08em;font-family:"Ma Shan Zheng",cursive;opacity:.5;transition:opacity .3s}
-.pc:hover .pc-tag{opacity:1}
-.pc--2 .pc-tag{border-color:rgba(255,255,255,0.3)}
-.works{padding:5rem 2rem;background:#fff;overflow:hidden}
-.ws{display:flex;gap:16px;overflow-x:auto;padding:1rem 0;scroll-snap-type:x mandatory;max-width:1100px;margin:0 auto}
-.ws::-webkit-scrollbar{height:2px}
-.ws::-webkit-scrollbar-track{background:rgba(44,62,107,0.04)}
-.ws::-webkit-scrollbar-thumb{background:rgba(44,62,107,0.12);border-radius:2px}
-.wc{flex:0 0 300px;background:#faf8f4;border-radius:3px;padding:2rem 1.8rem;scroll-snap-align:start;text-decoration:none;color:inherit;display:block;border:1px solid rgba(44,62,107,0.05);transition:transform .3s ease,box-shadow .3s ease}
-.wc:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(44,62,107,0.05)}
-.wn{font-family:"Ma Shan Zheng",cursive;font-size:2.5rem;line-height:1;color:#2c3e6b;opacity:.4}
-.wl{font-size:.7rem;color:#8a7e6b;margin:.3rem 0 1rem;letter-spacing:.08em;font-family:"Ma Shan Zheng",cursive}
-.wt{font-size:1rem;line-height:1.4;margin-bottom:.4rem;font-family:"Ma Shan Zheng",cursive;letter-spacing:.04em}
-.wd{font-size:.8rem;color:#8a7e6b;line-height:1.5;font-weight:200}
-.contact{background:#1a1a1a;color:#ede8df;padding:5rem 2rem;text-align:center;position:relative}
-.contact::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(44,62,107,0.12),transparent 60%);pointer-events:none}
-.ci{max-width:520px;margin:0 auto;position:relative;z-index:1}
-.contact h2{font-family:"Ma Shan Zheng",cursive;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.5rem;letter-spacing:.1em}
-.contact .sub{font-size:.85rem;opacity:.4;margin-bottom:2.5rem;font-weight:200;letter-spacing:.05em}
-.cl{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-bottom:2.5rem}
-.cl a{color:#ede8df;text-decoration:none;font-size:.9rem;opacity:.55;transition:opacity .3s;letter-spacing:.08em;font-family:"Ma Shan Zheng",cursive;position:relative}
-.cl a::after{content:"";position:absolute;bottom:-2px;left:0;width:0;height:1px;background:#4a7c9b;transition:width .3s}
-.cl a:hover{opacity:1}
-.cl a:hover::after{width:100%}
-.cq{font-weight:200;font-size:.8rem;opacity:.25;line-height:1.8}
-.seal{width:44px;height:44px;border:1.5px solid rgba(240,237,232,0.15);border-radius:50%;margin:0 auto 1.5rem;display:flex;align-items:center;justify-content:center;font-family:"Ma Shan Zheng",cursive;font-size:.55rem;color:rgba(240,237,232,0.3);letter-spacing:.1em;transition:all .4s}
-.seal:hover{border-color:rgba(240,237,232,0.35);color:rgba(240,237,232,0.5);transform:rotate(-4deg)}
-footer{background:#1a1a1a;color:rgba(240,237,232,0.2);text-align:center;padding:1.5rem;font-size:.7rem;font-weight:200;letter-spacing:.08em;border-top:1px solid rgba(240,237,232,0.03)}
-.fade{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.fade.in{opacity:1;transform:translateY(0)}
-@media(max-width:768px){.pc{min-height:280px;padding:2rem 1.5rem}.wc{flex:0 0 240px}.cl{gap:1.2rem}}
-</style>
-</head>
-<body>
-<div class="ink-dot" id="inkDot"></div>
-<section class="hero">
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:"Noto Serif SC",serif;color:#1a1a1a;background:#f5f2eb;overflow-x:hidden;-webkit-font-smoothing:antialiased}::selection{background:#2c3e6b;color:#f5f2eb}.ink-dot{position:fixed;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(44,62,107,0.07) 0%,transparent 70%);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);opacity:0;transition:opacity .5s}body:hover .ink-dot{opacity:1}section{position:relative;overflow:hidden}.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#f5f2eb;padding:2rem;position:relative}.hero-wash{position:absolute;inset:0;pointer-events:none}.hero-wash .w{position:absolute;border-radius:50%;filter:blur(80px);opacity:0}.hero-wash .w:nth-child(1){width:500px;height:500px;top:-20%;left:-10%;background:radial-gradient(circle,rgba(44,62,107,0.06),transparent);animation:washDrift 10s ease-in-out infinite}.hero-wash .w:nth-child(2){width:350px;height:350px;bottom:-10%;right:-5%;background:radial-gradient(circle,rgba(74,124,155,0.04),transparent);animation:washDrift 8s ease-in-out infinite 2s}.hero-wash .w:nth-child(3){width:250px;height:250px;top:50%;left:60%;background:radial-gradient(circle,rgba(44,62,107,0.04),transparent);animation:washDrift 12s ease-in-out infinite 4s}@keyframes washDrift{0%,100%{opacity:0;transform:scale(.8) translateY(10px)}50%{opacity:1;transform:scale(1.3) translateY(-10px)}}.hero-center{text-align:center;position:relative;z-index:1}.brush-name{font-family:"Ma Shan Zheng",cursive;font-size:clamp(5rem,16vw,12rem);color:#1a1a1a;line-height:1;letter-spacing:.08em;position:relative;display:inline-block}.brush-name::after{content:"";position:absolute;bottom:.08em;left:-3%;width:0;height:.025em;background:#2c3e6b;transition:width .8s cubic-bezier(.22,1,.36,1)}.brush-name:hover::after{width:106%}.char{display:inline-block;opacity:0;transform:translateY(20px)}.char.r{animation:brushIn .7s cubic-bezier(.22,1,.36,1) forwards}@keyframes brushIn{0%{opacity:0;transform:translateY(20px) scale(1.08)}100%{opacity:1;transform:translateY(0) scale(1)}}.brush-sub{font-family:"Ma Shan Zheng",cursive;font-size:clamp(1rem,2.5vw,1.6rem);color:#4a7c9b;margin-top:.8rem;letter-spacing:.2em;opacity:0;animation:fadeUp 1s ease 1.8s forwards}@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.scroll-down{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2;color:#8a7e6b;font-size:.7rem;font-family:"Ma Shan Zheng",cursive;letter-spacing:.15em;opacity:.5}.scroll-line{width:1px;height:36px;background:linear-gradient(#8a7e6b,transparent);animation:scrollInk 2s ease-in-out infinite}@keyframes scrollInk{0%,100%{opacity:.2;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.4)}}.sec-label{text-align:center;margin-bottom:2rem}.sec-label s{font-family:"Ma Shan Zheng",cursive;font-size:.85rem;color:#8a7e6b;letter-spacing:.3em;position:relative}.sec-label s::before,.sec-label s::after{content:"\2014\2014";color:rgba(44,62,107,0.15);margin:0 .6em;font-size:.7rem}.journey{padding:5rem 2rem;background:#f5f2eb}.ji{max-width:1100px;margin:0 auto}.journey h2{font-family:"Ma Shan Zheng",cursive;font-size:clamp(1.8rem,4vw,2.8rem);text-align:center;margin-bottom:.6rem;letter-spacing:.06em;color:#1a1a1a}.journey h2 em{font-style:normal;color:#2c3e6b}.journey .sub{text-align:center;color:#8a7e6b;font-size:.8rem;font-family:"Ma Shan Zheng",cursive;letter-spacing:.12em;margin-bottom:2.5rem}.cg{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:768px){.cg{grid-template-columns:1fr}}.cp{border-radius:6px;overflow:hidden;box-shadow:0 2px 20px rgba(44,62,107,0.06);background:#fff;height:65vh;display:flex;flex-direction:column;border:1px solid rgba(44,62,107,0.06)}.cb{background:#ede8df;padding:10px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(44,62,107,0.06);flex-shrink:0}.cd{width:8px;height:8px;border-radius:50%}.cbt{font-size:11px;color:#8a7e6b;font-family:"Ma Shan Zheng",cursive;letter-spacing:.05em}.cca{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:6px;background:#faf8f4}.b{max-width:88%}.b-n{font-size:9px;color:#8a7e6b;margin-bottom:2px;font-family:"Ma Shan Zheng",cursive;letter-spacing:.05em}.b-t{font-size:9px;color:#4a7c9b;font-weight:600;margin-bottom:2px}.b-m{padding:8px 13px;border-radius:3px;font-size:13px;line-height:1.7;font-weight:300}.b--l{align-self:flex-start}.b--l .b-m{background:#2c3e6b;color:#ede8df}.b--r{align-self:flex-end}.b--r .b-m{background:transparent;color:#1a1a1a;border:1px solid rgba(44,62,107,0.12)}.b--r .b-n{text-align:right}.bb{opacity:0;transform:translateY(10px)}.bb.s{animation:bubIn .5s ease forwards}@keyframes bubIn{to{opacity:1;transform:translateY(0)}}.opinion{padding:5rem 2rem;background:#fff;text-align:center}.oi{max-width:660px;margin:0 auto;position:relative}.opinion-deco{font-family:"Ma Shan Zheng",cursive;font-size:clamp(5rem,16vw,10rem);color:rgba(44,62,107,0.035);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;user-select:none;line-height:1}.ot{font-family:"Ma Shan Zheng",cursive;font-size:clamp(1.5rem,3.5vw,2.6rem);color:#1a1a1a;line-height:1.5;letter-spacing:.08em;font-weight:400;position:relative;z-index:1}.ot .hl{color:#2c3e6b}.of{font-size:.8rem;color:#8a7e6b;margin-top:1rem;letter-spacing:.12em;font-family:"Ma Shan Zheng",cursive}.projects{padding:5rem 2rem;background:#f5f2eb}.pi{max-width:860px;margin:0 auto}.pg{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:768px){.pg{grid-template-columns:1fr}}.pc{border-radius:3px;padding:2.5rem 2rem;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;cursor:default;transition:transform .4s ease,box-shadow .4s ease;text-decoration:none;color:inherit;border:1px solid rgba(44,62,107,0.06)}.pc:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(44,62,107,0.06)}.pc--1{background:#fff}.pc--2{background:#1a1a1a;color:#ede8df}.pc-bg{font-family:"Ma Shan Zheng",cursive;font-size:clamp(4rem,10vw,8rem);position:absolute;top:1rem;right:1.2rem;color:rgba(44,62,107,0.04);line-height:1;pointer-events:none}.pc--2 .pc-bg{color:rgba(255,255,255,0.04)}.pc-body{position:relative;z-index:1}.pc-icon{font-size:1.8rem;margin-bottom:.8rem}.pc-title{font-family:"Ma Shan Zheng",cursive;font-size:1.3rem;margin-bottom:.6rem;letter-spacing:.05em;font-weight:400}.pc-desc{font-weight:200;font-size:.9rem;line-height:1.6;opacity:.8}.pc-tag{display:inline-block;margin-top:1rem;padding:.2rem .7rem;border:1px solid currentColor;font-size:.7rem;letter-spacing:.08em;font-family:"Ma Shan Zheng",cursive;opacity:.5;transition:opacity .3s}.pc:hover .pc-tag{opacity:1}.pc--2 .pc-tag{border-color:rgba(255,255,255,0.3)}.works{padding:5rem 2rem;background:#fff;overflow:hidden}.ws{display:flex;gap:16px;overflow-x:auto;padding:1rem 0;scroll-snap-type:x mandatory;max-width:1100px;margin:0 auto}.ws::-webkit-scrollbar{height:2px}.ws::-webkit-scrollbar-track{background:rgba(44,62,107,0.04)}.ws::-webkit-scrollbar-thumb{background:rgba(44,62,107,0.12);border-radius:2px}.wc{flex:0 0 300px;background:#faf8f4;border-radius:3px;padding:2rem 1.8rem;scroll-snap-align:start;text-decoration:none;color:inherit;display:block;border:1px solid rgba(44,62,107,0.05);transition:transform .3s ease,box-shadow .3s ease}.wc:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(44,62,107,0.05)}.wn{font-family:"Ma Shan Zheng",cursive;font-size:2.5rem;line-height:1;color:#2c3e6b;opacity:.4}.wl{font-size:.7rem;color:#8a7e6b;margin:.3rem 0 1rem;letter-spacing:.08em;font-family:"Ma Shan Zheng",cursive}.wt{font-size:1rem;line-height:1.4;margin-bottom:.4rem;font-family:"Ma Shan Zheng",cursive;letter-spacing:.04em}.wd{font-size:.8rem;color:#8a7e6b;line-height:1.5;font-weight:200}.contact{background:#1a1a1a;color:#ede8df;padding:5rem 2rem;text-align:center;position:relative}.contact::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(44,62,107,0.12),transparent 60%);pointer-events:none}.ci{max-width:520px;margin:0 auto;position:relative;z-index:1}.contact h2{font-family:"Ma Shan Zheng",cursive;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.5rem;letter-spacing:.1em}.contact .sub{font-size:.85rem;opacity:.4;margin-bottom:2.5rem;font-weight:200;letter-spacing:.05em}.cl{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-bottom:2.5rem}.cl a{color:#ede8df;text-decoration:none;font-size:.9rem;opacity:.55;transition:opacity .3s;letter-spacing:.08em;font-family:"Ma Shan Zheng",cursive;position:relative}.cl a::after{content:"";position:absolute;bottom:-2px;left:0;width:0;height:1px;background:#4a7c9b;transition:width .3s}.cl a:hover{opacity:1}.cl a:hover::after{width:100%}.cq{font-weight:200;font-size:.8rem;opacity:.25;line-height:1.8}.seal{width:44px;height:44px;border:1.5px solid rgba(240,237,232,0.15);border-radius:50%;margin:0 auto 1.5rem;display:flex;align-items:center;justify-content:center;font-family:"Ma Shan Zheng",cursive;font-size:.55rem;color:rgba(240,237,232,0.3);letter-spacing:.1em;transition:all .4s}.seal:hover{border-color:rgba(240,237,232,0.35);color:rgba(240,237,232,0.5);transform:rotate(-4deg)}footer{background:#1a1a1a;color:rgba(240,237,232,0.2);text-align:center;padding:1.5rem;font-size:.7rem;font-weight:200;letter-spacing:.08em;border-top:1px solid rgba(240,237,232,0.03)}.fade{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.fade.in{opacity:1;transform:translateY(0)}@media(max-width:768px){.pc{min-height:280px;padding:2rem 1.5rem}.wc{flex:0 0 240px}.cl{gap:1.2rem}}</style></head><body><div class="ink-dot" id="inkDot"></div><section class="hero">
   <div class="hero-wash"><div class="w"></div><div class="w"></div><div class="w"></div></div>
   <div class="hero-center">
     <div class="brush-name" id="brushName"></div>
-    <div class="brush-sub">—�?在数字时代认真写字的�?/div>
+    <div class="brush-sub">—— 在数字时代认真写字的人</div>
   </div>
   <div class="scroll-down"><span>向下</span><div class="scroll-line"></div></div>
 </section>
-
 <section class="journey" id="journey">
-  <div class="ji">
-    <div class="sec-label fade"><s>行路</s></div>
-    <h2 class="fade">从代码到文字，一�?em>墨迹斑斑</em>的路</h2>
-    <p class="sub fade">—�?笔者与墨言的问�?· 行路�?/p>
-    <div class="cg fade">
-      <div class="cp">
-        <div class="cb">
-          <span class="cd" style="background:#2c3e6b;opacity:.3"></span>
-          <span class="cd" style="background:#2c3e6b;opacity:.2"></span>
-          <span class="cd" style="background:#2c3e6b;opacity:.15"></span>
-          <span class="cbt">笔�?· �?/span>
-        </div>
-        <div class="cca" id="ca1">
-          <div class="b b--l bb"><div class="b-n">�?笔�?/div><div class="b-m">跟大家讲讲你的故事吧�?/div></div>
-          <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">好，从大学说起吧</div></div>
-          <div class="b b--l bb"><div class="b-n">�?笔�?/div><div class="b-t">2014-2018 · 求学</div><div class="b-m">大学学的什么专业？</div></div>
-          <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">计算机科学与技术。四年写了十几万行代码，也写了十几万字博�?/div></div>
-          <div class="b b--l bb"><div class="b-n">�?笔�?/div><div class="b-t">2018-2020 · 北京</div><div class="b-m">毕业就去了北京？</div></div>
-          <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">嗯，进了互联网公司做前端开发。每天和浏览器、设计稿、产品经理打交道</div></div>
-          <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">那段时间学会了——把复杂的需求拆成干净的代码，把混乱的设计理成清晰的交�?/div></div>
-          <div class="b b--l bb"><div class="b-n">�?笔�?/div><div class="b-t">2020-2022 · 转型</div><div class="b-m">听说后来转了方向�?/div></div>
-          <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">是。从写代码到写文字，从技术产品转向了内容创作</div></div>
-          <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">开始觉得——技术是工具，文字才是连接人的桥�?/div></div>
-        </div>
+<div class="ji">
+  <div class="sec-label fade"><s>行路</s></div>
+  <h2 class="fade">从代码到文字，一条<em>墨迹斑斑</em>的路</h2>
+  <p class="sub fade">—— 笔者与墨言的问答 · 行路篇</p>
+  <div class="cg fade">
+    <div class="cp">
+      <div class="cb">
+        <span class="cd" style="background:#2c3e6b;opacity:.3"></span>
+        <span class="cd" style="background:#2c3e6b;opacity:.2"></span>
+        <span class="cd" style="background:#2c3e6b;opacity:.15"></span>
+        <span class="cbt">笔者 · 问</span>
       </div>
-      <div class="cp">
-        <div class="cb">
-          <span class="cd" style="background:#2c3e6b;opacity:.3"></span>
-          <span class="cd" style="background:#2c3e6b;opacity:.2"></span>
-          <span class="cd" style="background:#2c3e6b;opacity:.15"></span>
-          <span class="cbt">笔�?· �?/span>
-        </div>
-        <div class="cca" id="ca2">
-          <div class="b b--l bb"><div class="b-n">�?笔�?/div><div class="b-t">2022-2024 · 深�?/div><div class="b-m">那之后呢？做了什么？</div></div>
-          <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">开始做自己的内容品牌。一边输入一边输出，像一个手艺人磨刀</div></div>
-          <div class="b b--l bb"><div class="b-n">�?笔�?/div><div class="b-t">2024 · 顿悟</div><div class="b-m">最转折的点是什么？</div></div>
-          <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">意识到——技术领域最深的东西，往往不是技术本�?/div></div>
-          <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">而是对人性的理解，对美的感知，对世界的思�?/div></div>
-          <div class="b b--l bb"><div class="b-n">�?笔�?/div><div class="b-t">2025 · NOW</div><div class="b-m">现在在做什么？</div></div>
-          <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">写代码，也写文字。做产品，也做内�?/div></div>
-          <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">在数字时代，做一个认真写字的人。把代码写成诗，把产品写成故�?/div></div>
-          <div class="b b--l bb"><div class="b-n">�?笔�?/div><div class="b-m">这条路曲曲折折的，但每一步都有墨�?/div></div>
-          <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">谢谢。每一次转弯，都是墨迹未干时的新开�?/div></div>
-        </div>
+      <div class="cca" id="ca1">
+        <div class="b b--l bb"><div class="b-n">✦ 笔者</div><div class="b-m">跟大家讲讲你的故事吧？</div></div>
+        <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">好，从大学说起吧</div></div>
+        <div class="b b--l bb"><div class="b-n">✦ 笔者</div><div class="b-t">2014-2018 · 求学</div><div class="b-m">大学学的什么专业？</div></div>
+        <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">计算机科学与技术。四年写了十几万行代码，也写了十几万字博客</div></div>
+        <div class="b b--l bb"><div class="b-n">✦ 笔者</div><div class="b-t">2018-2020 · 北京</div><div class="b-m">毕业就去了北京？</div></div>
+        <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">嗯，进了互联网公司做前端开发。每天和浏览器、设计稿、产品经理打交道</div></div>
+        <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">那段时间学会了——把复杂的需求拆成干净的代码，把混乱的设计理成清晰的交互</div></div>
+        <div class="b b--l bb"><div class="b-n">✦ 笔者</div><div class="b-t">2020-2022 · 转型</div><div class="b-m">听说后来转了方向？</div></div>
+        <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">是。从写代码到写文字，从技术产品转向了内容创作</div></div>
+        <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">开始觉得——技术是工具，文字才是连接人的桥梁</div></div>
+      </div>
+    </div>
+    <div class="cp">
+      <div class="cb">
+        <span class="cd" style="background:#2c3e6b;opacity:.3"></span>
+        <span class="cd" style="background:#2c3e6b;opacity:.2"></span>
+        <span class="cd" style="background:#2c3e6b;opacity:.15"></span>
+        <span class="cbt">笔者 · 问</span>
+      </div>
+      <div class="cca" id="ca2">
+        <div class="b b--l bb"><div class="b-n">✦ 笔者</div><div class="b-t">2022-2024 · 深耕</div><div class="b-m">那之后呢？做了什么？</div></div>
+        <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">开始做自己的内容品牌。一边输入一边输出，像一个手艺人磨刀</div></div>
+        <div class="b b--l bb"><div class="b-n">✦ 笔者</div><div class="b-t">2024 · 顿悟</div><div class="b-m">最转折的点是什么？</div></div>
+        <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">意识到——技术领域最深的东西，往往不是技术本身</div></div>
+        <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">而是对人性的理解，对美的感知，对世界的思考</div></div>
+        <div class="b b--l bb"><div class="b-n">✦ 笔者</div><div class="b-t">2025 · NOW</div><div class="b-m">现在在做什么？</div></div>
+        <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">写代码，也写文字。做产品，也做内容</div></div>
+        <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">在数字时代，做一个认真写字的人。把代码写成诗，把产品写成故事</div></div>
+        <div class="b b--l bb"><div class="b-n">✦ 笔者</div><div class="b-m">这条路曲曲折折的，但每一步都有墨迹</div></div>
+        <div class="b b--r bb"><div class="b-n">墨言</div><div class="b-m">谢谢。每一次转弯，都是墨迹未干时的新开始</div></div>
       </div>
     </div>
   </div>
+</div>
 </section>
-
 <section class="opinion">
-  <div class="oi">
-    <div class="opinion-deco">言</div>
-    <div class="ot fade"><span class="hl">最会写代码的人</span><br>是最会讲故事的人</div>
-    <p class="of fade">�?墨言笔记</p>
-  </div>
+<div class="oi">
+  <div class="opinion-deco">言</div>
+  <div class="ot fade"><span class="hl">最会写代码的人</span><br>是最会讲故事的人</div>
+  <p class="of fade">— 墨言笔记</p>
+</div>
 </section>
-
 <section class="projects">
-  <div class="pi">
-    <div class="sec-label fade"><s>所�?/s></div>
-    <div class="pg">
-      <a href="https://github.com" target="_blank" class="pc pc--1" data-tilt>
-        <div class="pc-bg">�?/div>
-        <div class="pc-body">
-          <div class="pc-icon">✍️</div>
-          <div class="pc-title">笔墨 · 内容创作</div>
-          <div class="pc-desc">写技术文章，写生活随笔，写关于数字时代的思考。不是教程搬运工，是一个用文字认真记录的人�?/div>
-          <span class="pc-tag">关注 �?/span>
-        </div>
-      </a>
-      <a href="https://github.com" target="_blank" class="pc pc--2" data-tilt>
-        <div class="pc-bg">�?/div>
-        <div class="pc-body">
-          <div class="pc-icon">🖥�?/div>
-          <div class="pc-title">砚台 · 软件开�?/div>
-          <div class="pc-desc">构建有温度的软件产品。不是堆砌功能——是把代码当作笔墨，每一行都有它的意义�?/div>
-          <span class="pc-tag">GitHub �?/span>
-        </div>
-      </a>
+<div class="pi">
+  <div class="sec-label fade"><s>所作</s></div>
+  <div class="pg">
+    <div class="pc pc--1" data-tilt>
+      <div class="pc-bg">墨</div>
+      <div class="pc-body">
+        <div class="pc-icon">✍️</div>
+        <div class="pc-title">笔墨 · 内容创作</div>
+        <div class="pc-desc">写技术文章，写生活随笔，写关于数字时代的思考。不是教程搬运工，是一个用文字认真记录的人。</div>
+        <span class="pc-tag">关注 →</span>
+      </div>
+    </div>
+    <div class="pc pc--2" data-tilt>
+      <div class="pc-bg">砚</div>
+      <div class="pc-body">
+        <div class="pc-icon">🖥️</div>
+        <div class="pc-title">砚台 · 软件开发</div>
+        <div class="pc-desc">构建有温度的软件产品。不是堆砌功能——是把代码当作笔墨，每一行都有它的意义。</div>
+        <span class="pc-tag">GitHub →</span>
+      </div>
     </div>
   </div>
+</div>
 </section>
-
 <section class="works">
   <div class="sec-label fade"><s>文集</s></div>
   <div class="ws">
-    <a href="#" target="_blank" class="wc" style="text-decoration:none;">
-      <div class="wn">一</div>
-      <div class="wl">· �?·</div>
-      <div class="wt">代码之外</div>
-      <div class="wd">程序员的阅读、思考和写作</div>
-    </a>
-    <a href="#" target="_blank" class="wc">
-      <div class="wn">�?/div>
-      <div class="wl">· �?·</div>
-      <div class="wt">产品笔记</div>
-      <div class="wd">从技术到产品的转型思�?/div>
-    </a>
-    <a href="#" target="_blank" class="wc">
-      <div class="wn">�?/div>
-      <div class="wl">· �?·</div>
-      <div class="wt">数字生活</div>
-      <div class="wd">在数字时代认真生活的记录</div>
-    </a>
-    <a href="#" target="_blank" class="wc">
-      <div class="wn">�?/div>
-      <div class="wl">· �?·</div>
-      <div class="wt">工具之味</div>
-      <div class="wd">好用工具的推荐和使用心得</div>
-    </a>
-    <a href="#" target="_blank" class="wc">
-      <div class="wn">�?/div>
-      <div class="wl">· �?·</div>
-      <div class="wt">随便想想</div>
-      <div class="wd">关于技术、人生和其他的胡思乱�?/div>
-    </a>
+    <div class="wc"><div class="wn">一</div><div class="wl">· 集 ·</div><div class="wt">代码之外</div><div class="wd">程序员的阅读、思考和写作</div></div>
+    <div class="wc"><div class="wn">二</div><div class="wl">· 集 ·</div><div class="wt">产品笔记</div><div class="wd">从技术到产品的转型思考</div></div>
+    <div class="wc"><div class="wn">三</div><div class="wl">· 集 ·</div><div class="wt">数字生活</div><div class="wd">在数字时代认真生活的记录</div></div>
+    <div class="wc"><div class="wn">四</div><div class="wl">· 集 ·</div><div class="wt">工具之味</div><div class="wd">好用工具的推荐和使用心得</div></div>
+    <div class="wc"><div class="wn">五</div><div class="wl">· 集 ·</div><div class="wt">随便想想</div><div class="wd">关于技术、人生和其他的胡思乱想</div></div>
   </div>
 </section>
-
 <section class="contact">
   <div class="ci">
     <div class="seal">言</div>
     <h2 class="fade">以墨会友</h2>
-    <p class="sub fade">纸上得来终觉�?/p>
+    <p class="sub fade">纸上得来终觉浅</p>
     <div class="cl fade">
       <a href="mailto:your.email@example.com">📮 邮件</a>
-      <a href="#" target="_blank" rel="noopener">📕 小红�?/a>
+      <a href="#" target="_blank" rel="noopener">📕 小红书</a>
       <a href="https://github.com" target="_blank" rel="noopener">💻 GitHub</a>
-      <a href="#" target="_blank" rel="noopener">📖 公众�?/a>
+      <a href="#" target="_blank" rel="noopener">📖 公众号</a>
     </div>
-    <p class="cq fade">“文章本天成，妙手偶得之。�?br>—�?陆游</p>
+    <p class="cq fade">"文章本天成，妙手偶得之。"<br>—— 陆游</p>
   </div>
 </section>
-
-<footer>
-  <p>© 2025 墨言 · 以笔墨写代码，以匠心做产�?/p>
-</footer>
-
+<footer><p>© 2025 墨言 · 以笔墨写代码，以匠心做产品</p></footer>
 <script>
-(function(){
-  var el = document.getElementById("brushName");
-  if(!el)return;
-  var name = "墨言";
-  var h = "";
-  for(var i=0;i<name.length;i++){
-    h += "<span class=\"char\" style=\"animation-delay:"+(i*0.4+0.3)+"s\">"+name[i]+"</span>";
-  }
-  el.innerHTML = h;
-  requestAnimationFrame(function(){
-    el.querySelectorAll(".char").forEach(function(c){c.classList.add("r");});
-  });
-})();
-
-(function(){
-  var sec = document.getElementById("journey");
-  if(!sec)return;
-  var done = false;
-  var obs = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting && !done){
-        done = true;
-        sec.querySelectorAll(".bb").forEach(function(b){b.classList.add("s");});
-      }
-    });
-  },{threshold:0.2});
-  obs.observe(sec);
-})();
-
-(function(){
-  var obs = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting) e.target.classList.add("in");
-    });
-  },{threshold:0.15,rootMargin:"0px 0px -50px 0px"});
-  document.querySelectorAll(".fade").forEach(function(el){obs.observe(el);});
-})();
-
-(function(){
-  var dot = document.getElementById("inkDot");
-  if(!dot)return;
-  var mx=0,my=0,gx=0,gy=0;
-  document.addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY;});
-  function anim(){
-    gx += (mx-gx)*0.06;
-    gy += (my-gy)*0.06;
-    dot.style.left = gx+"px";
-    dot.style.top = gy+"px";
-    requestAnimationFrame(anim);
-  }
-  anim();
-})();
-
-(function(){
-  document.querySelectorAll("[data-tilt]").forEach(function(card){
-    card.addEventListener("mousemove",function(e){
-      var r = card.getBoundingClientRect();
-      var x = (e.clientX - r.left)/r.width - 0.5;
-      var y = (e.clientY - r.top)/r.height - 0.5;
-      card.style.transform = "perspective(800px) rotateY("+(x*6)+"deg) rotateX("+(-y*6)+"deg) translateY(-4px)";
-    });
-    card.addEventListener("mouseleave",function(){
-      card.style.transform = "perspective(800px) rotateY(0) rotateX(0) translateY(0)";
-    });
-  });
-})();
+(function(){var el=document.getElementById("brushName");if(!el)return;var n="墨言",h="";for(var i=0;i<n.length;i++){h+="<span class=\\\"char\\\" style=\\\"animation-delay:"+(i*0.4+0.3)+"s\\\">"+n[i]+"</span>";}el.innerHTML=h;requestAnimationFrame(function(){el.querySelectorAll(".char").forEach(function(c){c.classList.add("r");});});})();
+(function(){var sec=document.getElementById("journey");if(!sec)return;var done=false,obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting&&!done){done=true;sec.querySelectorAll(".bb").forEach(function(b){b.classList.add("s");});}});},{threshold:0.2});obs.observe(sec);})();
+(function(){var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add("in");});},{threshold:0.15,rootMargin:"0px 0px -50px 0px"});document.querySelectorAll(".fade").forEach(function(el){obs.observe(el);});})();
+(function(){var dot=document.getElementById("inkDot");if(!dot)return;var mx=0,my=0,gx=0,gy=0;document.addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY;});function anim(){gx+=(mx-gx)*0.06;gy+=(my-gy)*0.06;dot.style.left=gx+"px";dot.style.top=gy+"px";requestAnimationFrame(anim);}anim();})();
+(function(){document.querySelectorAll("[data-tilt]").forEach(function(card){card.addEventListener("mousemove",function(e){var r=card.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-0.5;var y=(e.clientY-r.top)/r.height-0.5;card.style.transform="perspective(800px) rotateY("+(x*6)+"deg) rotateX("+(-y*6)+"deg) translateY(-4px)";});card.addEventListener("mouseleave",function(){card.style.transform="perspective(800px) rotateY(0) rotateX(0) translateY(0)";});});})();
 </script>
 </body>
 </html>
