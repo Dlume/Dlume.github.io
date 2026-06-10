@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>墨言</title>
+<meta name="description" content="墨言的个人网站。写代码，写文字，写生活。在数字时代认真写字的人。">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@200;400;600;700;900&family=LXGW+WenKai:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============ RESET ============ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px;overflow-x:hidden}
+body{
+  font-family:'Noto Serif SC','LXGW WenKai','ZCOOL XiaoWei',serif;
+  color:#1a1a1a;
+  background:#f8f6f2;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:#2c3e6b;color:#f8f6f2}
+
+/* ============ INK WASH CURSOR GLOW ============ */
+.ink-glow{
+  position:fixed;
+  width:400px;height:400px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(44,62,107,0.08) 0%,rgba(44,62,107,0.03) 40%,transparent 70%);
+  pointer-events:none;
+  z-index:9999;
+  transform:translate(-50%,-50%);
+  opacity:0;
+  transition:opacity 0.5s;
+}
+body:hover .ink-glow{opacity:1}
+
+/* ============ SECTION COMMON ============ */
+section{position:relative}
+.section-label{
+  font-family:'Ma Shan Zheng',cursive;
+  font-size:1rem;
+  letter-spacing:0.5em;
+  color:#8a7e6b;
+  margin-bottom:2.5rem;
+  text-align:center;
+}
+
+/* ============ HERO — BRUSH CALLIGRAPHY ============ */
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:#f8f6f2;
+  position:relative;
+  overflow:hidden;
+  padding:2rem;
+}
+
+/* Ink splash background */
+.hero-ink-bg{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  z-index:0;
+}
+.hero-ink-bg .splash{
+  position:absolute;
+  border-radius:50%;
+  opacity:0;
+  filter:blur(60px);
+}
+.hero-ink-bg .splash:nth-child(1){
+  width:600px;height:600px;
+  top:-15%;left:-10%;
+  background:radial-gradient(circle,rgba(44,62,107,0.06),transparent);
+  animation:inkRise 8s ease-in-out infinite;
+}
+.hero-ink-bg .splash:nth-child(2){
+  width:400px;height:400px;
+  bottom:-10%;right:-5%;
+  background:radial-gradient(circle,rgba(44,62,107,0.04),transparent);
+  animation:inkRise 10s ease-in-out infinite 2s;
+}
+.hero-ink-bg .splash:nth-child(3){
+  width:300px;height:300px;
+  top:40%;left:50%;
+  background:radial-gradient(circle,rgba(74,124,155,0.05),transparent);
+  animation:inkRise 12s ease-in-out infinite 4s;
+}
+
+@keyframes inkRise{
+  0%,100%{opacity:0;transform:scale(0.8) translateY(20px)}
+  50%{opacity:1;transform:scale(1.2) translateY(-10px)}
+}
+
+/* Scroll indicator - brush stroke */
+.hero-scroll{
+  position:absolute;
+  bottom:3rem;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  z-index:2;
+  color:#8a7e6b;
+  font-size:0.75rem;
+  font-family:'Ma Shan Zheng',cursive;
+  letter-spacing:0.2em;
+  opacity:0.6;
+}
+.hero-scroll-line{
+  width:1px;height:40px;
+  background:linear-gradient(to bottom,#8a7e6b,transparent);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse{
+  0%,100%{transform:scaleY(1);opacity:0.3}
+  50%{transform:scaleY(1.5);opacity:1}
+}
+
+/* ============ BRUSH CALLIGRAPHY HERO ============ */
+.brush-container{
+  position:relative;
+  z-index:1;
+  text-align:center;
+  max-width:800px;
+  width:100%;
+}
+.brush-name{
+  font-family:'Ma Shan Zheng',cursive;
+  font-size:clamp(5rem,15vw,10rem);
+  color:#1a1a1a;
+  line-height:1.1;
+  letter-spacing:0.1em;
+  position:relative;
+  display:inline-block;
+  cursor:default;
+}
+.brush-name::after{
+  content:'';
+  position:absolute;
+  bottom:0.05em;
+  left:-5%;
+  width:0;
+  height:0.03em;
+  background:#2c3e6b;
+  transition:width 0.8s cubic-bezier(0.22,1,0.36,1);
+}
+.brush-name:hover::after{width:110%}
+
+.brush-sub{
+  font-family:'Ma Shan Zheng',cursive;
+  font-size:clamp(1.2rem,3vw,2rem);
+  color:#4a7c9b;
+  margin-top:1rem;
+  letter-spacing:0.3em;
+  opacity:0;
+  animation:fadeUp 1s ease-out 1.5s forwards;
+}
+
+/* Brush reveal animation for the name */
+.brush-name .char{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(30px) rotate(-3deg);
+}
+.brush-name .char.show{
+  animation:brushReveal 0.8s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+@keyframes brushReveal{
+  0%{opacity:0;transform:translateY(30px) rotate(-3deg) scale(1.1)}
+  100%{opacity:1;transform:translateY(0) rotate(0) scale(1)}
+}
+
+/* ============ FADE UP ANIMATION ============ */
+.fade-up{
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity 0.8s ease-out,transform 0.8s ease-out;
+}
+.fade-up.is-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ============ SECTION LABEL WITH INK DOT ============ */
+.section-label{position:relative}
+.section-label::before{
+  content:'●';
+  font-size:0.4rem;
+  color:#2c3e6b;
+  display:block;
+  margin-bottom:0.5rem;
+  opacity:0.6;
+}
+
+/* ============ JOURNEY — CHINESE BRUSH INTERVIEW ============ */
+.journey-section{padding:80px 2rem;background:#f8f6f2}
+.journey-inner{max-width:1200px;margin:0 auto}
+.journey-headline{
+  font-family:'Ma Shan Zheng',cursive;
+  font-size:clamp(2rem,5vw,3.2rem);
+  text-align:center;
+  margin-bottom:1rem;
+  color:#1a1a1a;
+  letter-spacing:0.1em;
+  line-height:1.4;
+}
+.journey-headline em{
+  font-style:normal;
+  color:#2c3e6b;
+  text-decoration:underline;
+  text-decoration-color:#4a7c9b;
+  text-underline-offset:4px;
+  text-decoration-thickness:2px;
+}
+
+.journey-sub{
+  text-align:center;
+  color:#8a7e6b;
+  font-size:0.85rem;
+  margin-bottom:3rem;
+  font-family:'Ma Shan Zheng',cursive;
+  letter-spacing:0.15em;
+}
+
+.journey-two-screens{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+@media(max-width:768px){
+  .journey-two-screens{grid-template-columns:1fr}
+}
+
+.journey-window{
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 4px 30px rgba(44,62,107,0.08);
+  background:#fff;
+  height:70vh;
+  display:flex;
+  flex-direction:column;
+  border:1px solid rgba(44,62,107,0.06);
+}
+.journey-window-bar{
+  background:#f0ede8;
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border-bottom:1px solid rgba(44,62,107,0.08);
+  flex-shrink:0;
+}
+.journey-window-dots{display:flex;gap:6px}
+.journey-window-dots span{
+  width:10px;height:10px;
+  border-radius:50%;
+}
+.journey-window-title{
+  font-size:11px;
+  color:#8a7e6b;
+  font-weight:400;
+  font-family:'Ma Shan Zheng',cursive;
+  letter-spacing:0.08em;
+}
+.journey-chat-area{
+  flex:1;
+  overflow-y:auto;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  background:#faf8f5;
+}
+
+/* Chat bubbles - ink wash style */
+.jchat{max-width:88%}
+.jchat-name{
+  font-size:10px;
+  color:#8a7e6b;
+  margin-bottom:3px;
+  font-weight:600;
+  font-family:'Ma Shan Zheng',cursive;
+  letter-spacing:0.08em;
+}
+.jchat-tag{
+  font-size:10px;
+  color:#4a7c9b;
+  font-weight:700;
+  margin-bottom:3px;
+  font-family:'Noto Serif SC',serif;
+}
+.jchat-msg{
+  padding:10px 14px;
+  border-radius:4px;
+  font-size:13px;
+  line-height:1.7;
+  font-family:'Noto Serif SC','LXGW WenKai',serif;
+}
+.jchat--host{align-self:flex-start}
+.jchat--host .jchat-msg{
+  background:#2c3e6b;
+  color:#f0ede8;
+  border:1px solid rgba(44,62,107,0.3);
+}
+.jchat--me{align-self:flex-end}
+.jchat--me .jchat-msg{
+  background:transparent;
+  color:#1a1a1a;
+  border:1px solid rgba(44,62,107,0.15);
+}
+.jchat--me .jchat-name{text-align:right}
+
+/* Chat bubble entrance animation */
+.chat-bubble{
+  opacity:0;
+  transform:translateY(15px) scale(0.97);
+  animation:bubblePop 0.6s ease-out forwards;
+}
+.chat-bubble:nth-child(1){animation-delay:0s}
+.chat-bubble:nth-child(2){animation-delay:0.15s}
+.chat-bubble:nth-child(3){animation-delay:0.3s}
+.chat-bubble:nth-child(4){animation-delay:0.45s}
+.chat-bubble:nth-child(5){animation-delay:0.6s}
+.chat-bubble:nth-child(6){animation-delay:0.75s}
+.chat-bubble:nth-child(7){animation-delay:0.9s}
+.chat-bubble:nth-child(8){animation-delay:1.05s}
+.chat-bubble:nth-child(9){animation-delay:1.2s}
+.chat-bubble:nth-child(10){animation-delay:1.35s}
+.chat-bubble:nth-child(11){animation-delay:1.5s}
+.chat-bubble:nth-child(12){animation-delay:1.65s}
+.chat-bubble:nth-child(13){animation-delay:1.8s}
+
+@keyframes bubblePop{
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* ============ OPINIONS — INK QUOTE ============ */
+.opinions-section{
+  padding:6rem 2rem;
+  background:#fff;
+  position:relative;
+  overflow:hidden;
+}
+.opinions-inner{
+  max-width:700px;
+  margin:0 auto;
+  text-align:center;
+  position:relative;
+  z-index:1;
+}
+.opinion-deco{
+  font-family:'Ma Shan Zheng',cursive;
+  font-size:clamp(6rem,20vw,12rem);
+  color:rgba(44,62,107,0.04);
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  line-height:1;
+  pointer-events:none;
+  user-select:none;
+}
+.opinion-text{
+  font-family:'Ma Shan Zheng',cursive;
+  font-size:clamp(1.8rem,4vw,3rem);
+  color:#1a1a1a;
+  line-height:1.5;
+  letter-spacing:0.1em;
+  font-weight:400;
+  text-align:center;
+}
+.opinion-text .highlight{
+  color:#2c3e6b;
+  position:relative;
+}
+.opinion-text .highlight::after{
+  content:'';
+  position:absolute;
+  bottom:2px;
+  left:0;
+  width:100%;
+  height:4px;
+  background:rgba(44,62,107,0.12);
+  border-radius:2px;
+}
+.opinion-attribution{
+  font-size:0.8rem;
+  color:#8a7e6b;
+  margin-top:1.5rem;
+  letter-spacing:0.15em;
+  font-family:'Ma Shan Zheng',cursive;
+}
+.opinion-seal{
+  display:inline-block;
+  width:50px;height:50px;
+  border:2px solid #2c3e6b;
+  border-radius:50%;
+  color:#2c3e6b;
+  font-size:0.6rem;
+  line-height:46px;
+  text-align:center;
+  letter-spacing:0.15em;
+  margin-top:2rem;
+  font-family:'Ma Shan Zheng',cursive;
+  opacity:0.6;
+}
+
+/* ============ PROJECTS — BRUSH CARDS ============ */
+.projects-section{
+  padding:6rem 2rem;
+  background:#f8f6f2;
+}
+.projects-inner{max-width:900px;margin:0 auto}
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:768px){.projects-grid{grid-template-columns:1fr}}
+
+.project-card{
+  border-radius:4px;
+  padding:3rem 2rem;
+  min-height:380px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  position:relative;
+  overflow:hidden;
+  cursor:default;
+  transition:transform 0.5s cubic-bezier(0.22,1,0.36,1),box-shadow 0.5s;
+  text-decoration:none;
+  color:inherit;
+  border:1px solid rgba(44,62,107,0.08);
+}
+.project-card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  transition:opacity 0.6s;
+  opacity:0;
+}
+.project-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 60px rgba(44,62,107,0.08);
+}
+.project-card:hover::before{opacity:1}
+
+.project-card--1{
+  background:#fff;
+}
+.project-card--1::before{
+  background:linear-gradient(180deg,transparent 60%,rgba(44,62,107,0.03));
+}
+
+.project-card--2{
+  background:#1a1a1a;
+  color:#f0ede8;
+}
+.project-card--2::before{
+  background:linear-gradient(180deg,transparent 60%,rgba(74,124,155,0.08));
+}
+.project-card--2 .project-card-bg-text{color:rgba(255,255,255,0.04)}
+
+.project-card-bg-text{
+  font-family:'Ma Shan Zheng',cursive;
+  font-weight:400;
+  font-size:clamp(5rem,12vw,10rem);
+  position:absolute;
+  top:1rem;
+  right:1.5rem;
+  color:rgba(44,62,107,0.04);
+  line-height:1;
+  pointer-events:none;
+}
+.project-card-content{
+  position:relative;
+  z-index:1;
+}
+.project-card-emoji{
+  font-size:2rem;
+  margin-bottom:1rem;
+  opacity:0.7;
+}
+.project-card-title{
+  font-family:'Ma Shan Zheng',cursive;
+  font-weight:400;
+  font-size:clamp(1.4rem,3vw,1.8rem);
+  margin-bottom:0.8rem;
+  line-height:1.3;
+  letter-spacing:0.08em;
+}
+.project-card-desc{
+  font-weight:200;
+  font-size:0.95rem;
+  line-height:1.7;
+  opacity:0.75;
+  font-family:'Noto Serif SC','LXGW WenKai',serif;
+}
+.project-card-tag{
+  display:inline-block;
+  margin-top:1.2rem;
+  padding:0.25rem 0.8rem;
+  border:1px solid currentColor;
+  font-size:0.75rem;
+  letter-spacing:0.1em;
+  font-family:'Ma Shan Zheng',cursive;
+  opacity:0.6;
+  transition:opacity 0.3s;
+}
+.project-card:hover .project-card-tag{opacity:1}
+.project-card--2 .project-card-tag{border-color:rgba(255,255,255,0.4)}
+
+/* ============ WORKS / COLLECTIONS — HORIZONTAL SCROLL ============ */
+.works-section{
+  padding:6rem 2rem;
+  background:#fff;
+  overflow:hidden;
+}
+.works-section .section-label{text-align:center;padding:0 2rem}
+.works-scroll{
+  display:flex;
+  gap:20px;
+  overflow-x:auto;
+  padding:1rem 0 2rem;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  max-width:1200px;
+  margin:0 auto;
+}
+.works-scroll::-webkit-scrollbar{height:3px}
+.works-scroll::-webkit-scrollbar-track{background:rgba(44,62,107,0.04)}
+.works-scroll::-webkit-scrollbar-thumb{background:rgba(44,62,107,0.15);border-radius:2px}
+
+.work-card{
+  flex:0 0 320px;
+  background:#faf8f5;
+  border-radius:4px;
+  padding:2.5rem 2rem;
+  scroll-snap-align:start;
+  position:relative;
+  transition:transform 0.4s cubic-bezier(0.22,1,0.36,1),box-shadow 0.4s;
+  text-decoration:none;
+  color:inherit;
+  display:block;
+  border:1px solid rgba(44,62,107,0.06);
+}
+.work-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 12px 40px rgba(44,62,107,0.06);
+}
+.work-card-number{
+  font-family:'Ma Shan Zheng',cursive;
+  font-size:clamp(2.5rem,6vw,3.5rem);
+  line-height:1;
+  margin-bottom:0.3rem;
+  color:#2c3e6b;
+  opacity:0.5;
+}
+.work-card-label{
+  font-size:0.75rem;
+  color:#8a7e6b;
+  margin-bottom:1.2rem;
+  letter-spacing:0.1em;
+  font-family:'Ma Shan Zheng',cursive;
+}
+.work-card-title{
+  font-weight:600;
+  font-size:1.1rem;
+  line-height:1.4;
+  margin-bottom:0.5rem;
+  font-family:'Ma Shan Zheng',cursive;
+  letter-spacing:0.05em;
+}
+.work-card-desc{
+  font-size:0.85rem;
+  color:#8a7e6b;
+  line-height:1.6;
+  font-weight:200;
+}
+
+/* ============ CONTACT — INK & CALLIGRAPHY ============ */
+.contact{
+  background:#1a1a1a;
+  color:#f0ede8;
+  padding:6rem 2rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.contact::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse at 50% 100%,rgba(44,62,107,0.15),transparent 60%);
+  pointer-events:none;
+}
+.contact-inner{max-width:600px;margin:0 auto;position:relative;z-index:1}
+.contact-headline{
+  font-family:'Ma Shan Zheng',cursive;
+  font-size:clamp(2.2rem,5vw,3.2rem);
+  margin-bottom:0.8rem;
+  letter-spacing:0.15em;
+  color:#f0ede8;
+}
+.contact-sub{
+  font-family:'Noto Serif SC','LXGW WenKai',serif;
+  font-size:0.9rem;
+  opacity:0.5;
+  margin-bottom:3rem;
+  font-weight:200;
+  letter-spacing:0.08em;
+}
+.contact-links{
+  display:flex;
+  justify-content:center;
+  gap:2.5rem;
+  flex-wrap:wrap;
+  margin-bottom:3rem;
+}
+.contact-link{
+  color:#f0ede8;
+  text-decoration:none;
+  font-size:0.95rem;
+  opacity:0.6;
+  transition:all 0.4s;
+  position:relative;
+  padding-bottom:4px;
+  letter-spacing:0.1em;
+  font-family:'Ma Shan Zheng',cursive;
+}
+.contact-link::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;
+  width:0;height:1px;
+  background:#4a7c9b;
+  transition:width 0.4s cubic-bezier(0.22,1,0.36,1);
+}
+.contact-link:hover{opacity:1}
+.contact-link:hover::after{width:100%}
+
+.contact-quote{
+  font-weight:200;
+  font-size:0.85rem;
+  opacity:0.3;
+  line-height:1.8;
+  font-family:'Noto Serif SC',serif;
+  letter-spacing:0.05em;
+}
+
+/* Ink stamp */
+.contact-seal{
+  width:60px;height:60px;
+  border:2px solid rgba(240,237,232,0.2);
+  border-radius:50%;
+  margin:0 auto 2rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Ma Shan Zheng',cursive;
+  font-size:0.65rem;
+  color:rgba(240,237,232,0.4);
+  letter-spacing:0.15em;
+  transition:all 0.5s;
+}
+.contact-seal:hover{
+  border-color:rgba(240,237,232,0.5);
+  color:rgba(240,237,232,0.7);
+  transform:rotate(-5deg);
+}
+
+/* ============ FOOTER ============ */
+footer{
+  background:#1a1a1a;
+  color:rgba(240,237,232,0.25);
+  text-align:center;
+  padding:2rem;
+  font-size:0.75rem;
+  font-weight:200;
+  letter-spacing:0.1em;
+  border-top:1px solid rgba(240,237,232,0.04);
+}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:768px){
+  .project-card{min-height:300px;padding:2rem 1.5rem}
+  .work-card{flex:0 0 260px}
+  .contact-links{gap:1.5rem}
+}
+
+@media(max-width:480px){
+  .hero{padding:1rem}
+  .journey-window{height:60vh}
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor Ink Glow -->
+<div class="ink-glow" id="cursorGlow"></div>
+
+<!-- ==================== HERO — BRUSH CALLIGRAPHY ==================== -->
+<section class="hero">
+  <div class="hero-ink-bg">
+    <div class="splash"></div>
+    <div class="splash"></div>
+    <div class="splash"></div>
+  </div>
+
+  <div class="brush-container">
+    <div class="brush-name" id="brushName"></div>
+    <div class="brush-sub">—— 在数字时代认真写字的人</div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>向下</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+<!-- ==================== JOURNEY — CHINESE BRUSH INTERVIEW ==================== -->
+<section class="journey-section" id="aboutSection">
+  <div class="journey-inner">
+    <p class="section-label fade-up">行路</p>
+    <h2 class="journey-headline fade-up">从代码到文字，一条<em>墨迹斑斑</em>的路</h2>
+    <p class="journey-sub fade-up">—— 笔者与墨言的问答 · 行路篇</p>
+
+    <div class="journey-two-screens fade-up">
+      <!-- Screen 1 -->
+      <div class="journey-screen">
+        <div class="journey-window">
+          <div class="journey-window-bar">
+            <div class="journey-window-dots">
+              <span style="background:#2c3e6b;opacity:0.3"></span>
+              <span style="background:#2c3e6b;opacity:0.2"></span>
+              <span style="background:#2c3e6b;opacity:0.15"></span>
+            </div>
+            <span class="journey-window-title">笔者 · 问</span>
+          </div>
+          <div class="journey-chat-area" id="chatArea1">
+            <div class="jchat jchat--host chat-bubble">
+              <div class="jchat-name">? 笔者</div>
+              <div class="jchat-msg">跟大家讲讲你的故事吧？</div>
+            </div>
+            <div class="jchat jchat--me chat-bubble">
+              <div class="jchat-name">墨言</div>
+              <div class="jchat-msg">好，从大学说起吧 ??</div>
+            </div>
+            <div class="jchat jchat--host chat-bubble">
+              <div class="jchat-name">? 笔者</div>
+              <div class="jchat-tag">2014-2018 · 求学</div>
+              <div class="jchat-msg">大学学的什么专业？</div>
+            </div>
+            <div class="jchat jchat--me chat-bubble">
+              <div class="jchat-name">墨言</div>
+              <div class="jchat-msg">计算机科学与技术。四年写了十几万行代码，也写了十几万字博客 ??</div>
+            </div>
+            <div class="jchat jchat--host chat-bubble">
+              <div class="jchat-name">? 笔者</div>
+              <div class="jchat-tag">2018-2020 · 北京</div>
+              <div class="jchat-msg">毕业就去了北京？</div>
+            </div>
+            <div class="jchat jchat--me chat-bubble">
+              <div class="jchat-name">墨言</div>
+              <div class="jchat-msg">嗯，进了互联网公司做前端开发。每天和浏览器、设计稿、产品经理打交道 ???</div>
+            </div>
+            <div class="jchat jchat--me chat-bubble">
+              <div class="jchat-name">墨言</div>
+              <div class="jchat-msg">那段时间学会了——把复杂的需求拆成干净的代码，把混乱的设计理成清晰的交互</div>
+            </div>
+            <div class="jchat jchat--host chat-bubble">
+              <div class="jchat-name">? 笔者</div>
+              <div class="jchat-tag">2020-2022 · 转型</div>
+              <div class="jchat-msg">听说后来转了方向？</div>
+            </div>
+            <div class="jchat jchat--me chat-bubble">
+              <div class="jchat-name">墨言</div>
+              <div class="jchat-msg">是。从写代码到写文字，从技术产品转向了内容创作 ??</div>
+            </div>
+            <div class="jchat jchat--me chat-bubble">
+              <div class="jchat-name">墨言</div>
+              <div class="jchat-msg">开始觉得——技术是工具，文字才是连接人的桥梁 ??</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screen 2 -->
+      <div class="journey-screen">
+        <div class="journey-window">
+          <div class="journey-window-bar">
+            <div class="journey-window-dots">
+              <span style="background:#2c3e6b;opacity:0.3"></span>
+              <span style="background:#2c3e6b;opacity:0.2"></span>
+              <span style="background:#2c3e6b;opacity:0.15"></span>
+            </div>
+            <span class="journey-window-title">笔者 · 问</span>
+          </div>
+          <div class="journey-chat-area" id="chatArea2">
+            <div class="jchat jchat--host chat-bubble">
+              <div class="jchat-name">? 笔者</div>
+              <div class="jchat-tag">2022-2024 · 深耕</div>
+              <div class="jchat-msg">那之后呢？做了什么？</div>
+            </div>
+            <div class="jchat jchat--me chat-bubble">
+              <div class="jchat-name">墨言</div>
+              <div class="jchat-msg">开始做自己的内容品牌。一边输入一边输出，像一个手艺人磨刀 ??</div>
+            </div>
+            <div class="jchat jchat--host chat-bubble">
+              <div class="jchat-name">? 笔者</div>
+              <div class="jchat-tag">2024 · 顿悟</div>
+              <div class="jchat-msg">最转折的点是什么？</div>
+            </div>
+            <div class="jchat jchat--me chat-bubble">
+              <div class="jchat-name">墨言</div>
+              <div class="jchat-msg">意识到——技术领域最深的东西，往往不是技术本身</div>
+            </div>
+            <div class="jchat jchat--me chat-bubble">
+              <div class="jchat-name">墨言</div>
+              <div class="jchat-msg">而是对人性的理解，对美的感知，对世界的思考 ??</div>
+            </div>
+            <div class="jchat jchat--host chat-bubble">
+              <div class="jchat-name">? 笔者</div>
+              <div class="jchat-tag">2025 · NOW</div>
+              <div class="jchat-msg">现在在做什么？</div>
+            </div>
+            <div class="jchat jchat--me chat-bubble">
+              <div class="jchat-name">墨言</div>
+              <div class="jchat-msg">写代码，也写文字。做产品，也做内容 ??</div>
+            </div>
+            <div class="jchat jchat--me chat-bubble">
+              <div class="jchat-name">墨言</div>
+              <div class="jchat-msg">在数字时代，做一个认真写字的人。把代码写成诗，把产品写成故事 ??</div>
+            </div>
+            <div class="jchat jchat--host chat-bubble">
+              <div class="jchat-name">? 笔者</div>
+              <div class="jchat-msg">这条路确实曲曲折折的。但每一步都有墨迹</div>
+            </div>
+            <div class="jchat jchat--me chat-bubble">
+              <div class="jchat-name">墨言</div>
+              <div class="jchat-msg">谢谢 ? 每一次转弯，都是墨迹未干时的新开始</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== OPINIONS ==================== -->
+<section class="opinions-section">
+  <div class="opinions-inner">
+    <div class="opinion-deco">言</div>
+    <div class="opinion-text fade-up">
+      <span class="highlight">最会写代码的人</span><br>
+      是最会讲故事的人
+    </div>
+    <p class="opinion-attribution fade-up">— 墨言笔记</p>
+    <div class="opinion-seal fade-up">言·记</div>
+  </div>
+</section>
+<!-- ==================== PROJECTS ==================== -->
+<section class="projects-section">
+  <div class="projects-inner">
+    <p class="section-label fade-up">所作</p>
+    <div class="projects-grid">
+      <a href="https://github.com" target="_blank" class="project-card project-card--1" data-tilt>
+        <div class="project-card-bg-text">墨</div>
+        <div class="project-card-content">
+          <div class="project-card-emoji">??</div>
+          <h3 class="project-card-title">笔墨 · 内容创作</h3>
+          <p class="project-card-desc">写技术文章，写生活随笔，写关于数字时代的思考。不是教程搬运工，而是一个用文字认真记录的人。</p>
+          <span class="project-card-tag">公众号 · 关注 →</span>
+        </div>
+      </a>
+      <a href="https://github.com" target="_blank" class="project-card project-card--2" data-tilt>
+        <div class="project-card-bg-text">砚</div>
+        <div class="project-card-content">
+          <div class="project-card-emoji">???</div>
+          <h3 class="project-card-title">砚台 · 软件开发</h3>
+          <p class="project-card-desc">构建有温度的软件产品。不是堆砌功能——是把代码当作笔墨，每一行都有它的意义。</p>
+          <span class="project-card-tag">GitHub · 了解 →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== COLLECTIONS ==================== -->
+<section class="works-section">
+  <p class="section-label fade-up">文集</p>
+  <div class="works-scroll">
+    <a href="#" target="_blank" class="work-card" style="text-decoration:none;">
+      <div class="work-card-number">一</div>
+      <div class="work-card-label">· 集 ·</div>
+      <div class="work-card-title">代码之外</div>
+      <div class="work-card-desc">程序员的阅读、思考和写作</div>
+    </a>
+    <a href="#" target="_blank" class="work-card" style="text-decoration:none;">
+      <div class="work-card-number">二</div>
+      <div class="work-card-label">· 集 ·</div>
+      <div class="work-card-title">产品笔记</div>
+      <div class="work-card-desc">从技术到产品的转型思考</div>
+    </a>
+    <a href="#" target="_blank" class="work-card" style="text-decoration:none;">
+      <div class="work-card-number">三</div>
+      <div class="work-card-label">· 集 ·</div>
+      <div class="work-card-title">数字生活</div>
+      <div class="work-card-desc">在数字时代认真生活的记录</div>
+    </a>
+    <a href="#" target="_blank" class="work-card" style="text-decoration:none;">
+      <div class="work-card-number">四</div>
+      <div class="work-card-label">· 集 ·</div>
+      <div class="work-card-title">工具之味</div>
+      <div class="work-card-desc">好用工具的推荐和使用心得</div>
+    </a>
+    <a href="#" target="_blank" class="work-card" style="text-decoration:none;">
+      <div class="work-card-number">五</div>
+      <div class="work-card-label">· 集 ·</div>
+      <div class="work-card-title">随便想想</div>
+      <div class="work-card-desc">关于技术、人生和其他的胡思乱想</div>
+    </a>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section class="contact">
+  <div class="contact-inner">
+    <div class="contact-seal">言</div>
+    <h2 class="contact-headline fade-up">以墨会友</h2>
+    <p class="contact-sub fade-up">纸上得来终觉浅</p>
+    <div class="contact-links fade-up">
+      <a href="mailto:your.email@example.com" class="contact-link">?? 邮件</a>
+      <a href="#" target="_blank" rel="noopener" class="contact-link">?? 小红书</a>
+      <a href="https://github.com" target="_blank" rel="noopener" class="contact-link">?? GitHub</a>
+      <a href="#" target="_blank" rel="noopener" class="contact-link">?? 公众号</a>
+    </div>
+    <p class="contact-quote fade-up">"文章本天成，妙手偶得之。"<br>—— 陆游</p>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <p>? 2025 墨言 · 以笔墨写代码，以匠心做产品</p>
+</footer>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+/* ============ BRUSH NAME REVEAL — character by character ============ */
+(function() {
+  const el = document.getElementById('brushName');
+  if (!el) return;
+  const name = '墨言';
+  let html = '';
+  for (let i = 0; i < name.length; i++) {
+    html += '<span class="char" style="animation-delay:' + (i * 0.4 + 0.3) + 's">' + name[i] + '</span>';
+  }
+  el.innerHTML = html;
+  // Trigger animation
+  requestAnimationFrame(function() {
+    el.querySelectorAll('.char').forEach(function(c) { c.classList.add('show'); });
+  });
+})();
+
+/* ============ CHAT BUBBLE INTERSECTION TRIGGER ============ */
+(function() {
+  const aboutSection = document.getElementById('aboutSection');
+  if (!aboutSection) return;
+  let triggered = false;
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting && !triggered) {
+        triggered = true;
+        const bubbles = aboutSection.querySelectorAll('.chat-bubble');
+        bubbles.forEach(function(b) { b.style.animationPlayState = 'running'; });
+      }
+    });
+  }, { threshold: 0.2 });
+  const bubbles = aboutSection.querySelectorAll('.chat-bubble');
+  bubbles.forEach(function(b) { b.style.animationPlayState = 'paused'; });
+  observer.observe(aboutSection);
+})();
+
+/* ============ FADE UP INTERSECTION OBSERVER ============ */
+(function() {
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) { entry.target.classList.add('is-visible'); }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.fade-up').forEach(function(el) { observer.observe(el); });
+})();
+
+/* ============ MOUSE FOLLOW INK GLOW ============ */
+(function() {
+  const glow = document.getElementById('cursorGlow');
+  if (!glow) return;
+  let mx = 0, my = 0, gx = 0, gy = 0;
+  document.addEventListener('mousemove', function(e) {
+    mx = e.clientX;
+    my = e.clientY;
+  });
+  function animate() {
+    gx += (mx - gx) * 0.06;
+    gy += (my - gy) * 0.06;
+    glow.style.left = gx + 'px';
+    glow.style.top = gy + 'px';
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+/* ============ CARD TILT (MOUSE FOLLOW) ============ */
+(function() {
+  document.querySelectorAll('[data-tilt]').forEach(function(card) {
+    card.addEventListener('mousemove', function(e) {
+      var rect = card.getBoundingClientRect();
+      var x = (e.clientX - rect.left) / rect.width - 0.5;
+      var y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = 'perspective(800px) rotateY(' + (x * 6) + 'deg) rotateX(' + (-y * 6) + 'deg) translateY(-4px)';
+    });
+    card.addEventListener('mouseleave', function() {
+      card.style.transform = 'perspective(800px) rotateY(0) rotateX(0) translateY(0)';
+    });
+  });
+})();
+
+/* ============ PARALLAX ON SCROLL ============ */
+(function() {
+  const hero = document.querySelector('.hero');
+  if (!hero) return;
+  window.addEventListener('scroll', function() {
+    var st = window.pageYOffset;
+    if (st < window.innerHeight) {
+      var bg = hero.querySelector('.hero-ink-bg');
+      if (bg) { bg.style.transform = 'translateY(' + (st * 0.1) + 'px)'; }
+    }
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
