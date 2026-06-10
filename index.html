@@ -76,7 +76,7 @@ section{position:relative}
 .sk-tag{display:inline-block;margin-top:.8rem;padding:.15rem .6rem;border:1px solid currentColor;font-size:.65rem;letter-spacing:.06em;font-family:"Ma Shan Zheng",cursive;opacity:.4;margin-right:.4rem;margin-bottom:.3rem}
 .works{padding:5rem 2rem;background:#fff;overflow:hidden}
 .works-scroll{display:flex;gap:16px;overflow-x:auto;padding:1rem 0 1.5rem;scroll-snap-type:x mandatory;max-width:1100px;margin:0 auto}
-.works-scroll::-webkit-scrollbar{height:2px}.works-scroll::-webkit-scrollbar-track{background:rgba(44,62,107,0.04)}.works-scroll::-webkit-scrollbar-thumb{background:rgba(44,62,107,0.12);border-radius:2px}
+.works-scroll::-webkit-scrollbar{display:none}.works-scroll{scrollbar-width:none;-ms-overflow-style:none}.works-dots{display:flex;justify-content:center;gap:10px;margin-top:1rem;flex-wrap:wrap}.works-dot{width:10px;height:10px;border-radius:50%;border:1px solid rgba(44,62,107,0.2);background:transparent;cursor:pointer;transition:all .4s ease;padding:0}.works-dot:hover{border-color:#2c3e6b;background:rgba(44,62,107,0.08)}.works-dot.active{background:#2c3e6b;border-color:#2c3e6b;transform:scale(1.2)}
 .wk-card{flex:0 0 300px;background:#faf8f4;border-radius:3px;padding:2rem 1.5rem;scroll-snap-align:start;cursor:pointer;border:1px solid rgba(44,62,107,0.05);transition:transform .3s ease,box-shadow .3s ease}
 .wk-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(44,62,107,0.05)}
 .wk-tag{display:inline-block;font-size:.65rem;color:#4a7c9b;margin-bottom:.6rem;letter-spacing:.06em;font-family:"Ma Shan Zheng",cursive;opacity:.7}
@@ -338,6 +338,7 @@ footer{background:#1a1a1a;color:rgba(240,237,232,0.2);text-align:center;padding:
       <div class="wk-hit">点击阅读 →</div>
     </div>
   </div>
+  <div class="works-dots" id="worksDots"></div>
 </section>
 <div class="modal-overlay" id="modalOverlay" onclick="if(event.target.id==='modalOverlay')closeModal()">
   <div class="modal-box">
@@ -379,6 +380,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()
 (function(){var bbs=document.querySelectorAll('#aboutSection .cb');if(bbs.length){bbs.forEach(function(b,i){setTimeout(function(){b.style.opacity='1';b.style.transform='translateY(0)';},i*120);});}})();
 (function(){var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.15,rootMargin:'0px 0px -50px 0px'});document.querySelectorAll('.fade').forEach(function(el){obs.observe(el);});})();
 (function(){var dot=document.getElementById('inkDot');if(!dot)return;var mx=0,my=0,gx=0,gy=0;document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;});function anim(){gx+=(mx-gx)*0.06;gy+=(my-gy)*0.06;dot.style.left=gx+'px';dot.style.top=gy+'px';requestAnimationFrame(anim);}anim();})();
+(function(){var ws=document.getElementById('worksScroll'),dots=document.getElementById('worksDots');if(!ws||!dots)return;var cards=ws.querySelectorAll('.wk-card');cards.forEach(function(c,i){var dot=document.createElement('button');dot.className='works-dot';dot.setAttribute('aria-label','\u8df3\u8f6c\u5230\u7b2c'+(i+1)+'\u5f20');dot.onclick=function(){cards[i].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});};dots.appendChild(dot);});function updateDots(){var scrollLeft=ws.scrollLeft,cardW=cards[0].offsetWidth+16,idx=Math.round(scrollLeft/cardW);if(idx>=cards.length)idx=cards.length-1;dots.querySelectorAll('.works-dot').forEach(function(d,j){d.classList.toggle('active',j===idx);});}ws.addEventListener('scroll',updateDots);updateDots();})();
 </script>
 </body>
 </html>
