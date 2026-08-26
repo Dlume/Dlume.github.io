@@ -106,6 +106,44 @@ section{position:relative}
 footer{background:#1a1a1a;color:rgba(240,237,232,0.2);text-align:center;padding:1.5rem;font-size:.7rem;font-weight:200;letter-spacing:.08em;border-top:1px solid rgba(240,237,232,0.03)}
 .fade{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.fade.in{opacity:1;transform:translateY(0)}
 @media(max-width:768px){.sk-card{padding:1.5rem}.wk-card{flex:0 0 260px}.contact-links{gap:1.2rem}.modal-box{padding:2rem 1.5rem}.journey-window{height:60vh}}
+.projects{padding:5rem 2rem;background:#f5f2eb}
+.projects-inner{max-width:1000px;margin:0 auto}
+.proj-list{display:flex;flex-direction:column;gap:26px}
+.proj-card{background:#fff;border:1px solid rgba(44,62,107,0.06);border-radius:4px;padding:2rem 2.2rem;position:relative;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease}
+.proj-card:hover{transform:translateY(-3px);box-shadow:0 10px 36px rgba(44,62,107,0.08)}
+.proj-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:#2c3e6b;opacity:.4}
+.proj-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:.4rem}
+.proj-name{font-family:"Ma Shan Zheng",cursive;font-size:1.3rem;letter-spacing:.05em;color:#1a1a1a}
+.proj-type{font-size:.68rem;color:#4a7c9b;letter-spacing:.08em;font-family:"Ma Shan Zheng",cursive;opacity:.75}
+.proj-role{font-size:.8rem;color:#8a7e6b;margin-bottom:1rem;font-family:"Ma Shan Zheng",cursive;letter-spacing:.06em}
+.proj-desc{font-size:.86rem;line-height:1.8;font-weight:300;color:#444;margin-bottom:.6rem}
+.proj-points{display:flex;flex-direction:column;gap:.4rem}
+.proj-point{font-size:.8rem;line-height:1.7;font-weight:300;color:#666;padding-left:1.1em;position:relative}
+.proj-point::before{content:'—';position:absolute;left:0;color:#2c3e6b;opacity:.5}
+.character{padding:5rem 2rem;background:#fff}
+.char-inner{max-width:1000px;margin:0 auto}
+.char-poem{text-align:center;font-family:"Ma Shan Zheng",cursive;font-size:clamp(1.15rem,2.6vw,1.7rem);color:#1a1a1a;line-height:2.1;letter-spacing:.12em;margin:1.5rem auto 2.5rem;max-width:720px}
+.char-poem::after{content:'';display:block;width:40px;height:1px;background:rgba(44,62,107,0.25);margin:1.5rem auto 0}
+.char-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(44,62,107,0.07);border:1px solid rgba(44,62,107,0.07);border-radius:4px;overflow:hidden;margin-bottom:2.5rem}
+@media(max-width:768px){.char-grid{grid-template-columns:1fr 1fr}}
+.char-cell{background:#faf8f4;padding:1.1rem 1.3rem}
+.char-key{font-family:"Ma Shan Zheng",cursive;font-size:.72rem;color:#8a7e6b;letter-spacing:.15em;margin-bottom:.35rem}
+.char-val{font-size:.84rem;line-height:1.75;font-weight:300;color:#1a1a1a}
+.char-val--wide{grid-column:1/-1}
+.char-bio{margin-bottom:2.5rem}
+.char-bio h3{font-family:"Ma Shan Zheng",cursive;font-size:1.05rem;margin-bottom:.8rem;color:#2c3e6b;letter-spacing:.1em}
+.char-bio p{font-size:.88rem;line-height:2;font-weight:300;color:#444}
+.char-gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:768px){.char-gallery{grid-template-columns:1fr}}
+.char-gallery .g-wide{grid-column:1/-1}
+.char-gallery figure{border:1px solid rgba(44,62,107,0.08);border-radius:4px;overflow:hidden;background:#faf8f4}
+.char-gallery img{width:100%;height:auto;display:block}
+.char-gallery figcaption{font-family:"Ma Shan Zheng",cursive;font-size:.75rem;color:#8a7e6b;text-align:center;padding:.6rem;letter-spacing:.15em}
+.tools{margin-top:2.2rem;text-align:center}
+.tools-label{font-family:"Ma Shan Zheng",cursive;font-size:.78rem;color:#8a7e6b;letter-spacing:.2em;display:block;margin-bottom:.8rem}
+.tools-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem .5rem;color:#4a7c9b}
+.tools-tags .sk-tag{opacity:.6;margin:0}
+@media(max-width:768px){.proj-card{padding:1.5rem 1.4rem}.char-cell{padding:.9rem 1rem}}
 </style>
 </head>
 <body>
@@ -284,6 +322,59 @@ footer{background:#1a1a1a;color:rgba(240,237,232,0.2);text-align:center;padding:
       <div><span class="sk-tag">AI赋能</span><span class="sk-tag">管线搭建</span><span class="sk-tag">协同执行</span></div>
     </div>
   </div>
+  <div class="tools fade">
+    <span class="tools-label">工 具 栈</span>
+    <div class="tools-tags">
+      <span class="sk-tag">Excel</span><span class="sk-tag">Xmind</span><span class="sk-tag">Axure</span><span class="sk-tag">Unity</span><span class="sk-tag">Claude / ChatGPT</span><span class="sk-tag">Midjourney / FLUX</span><span class="sk-tag">Tapd / Jira</span>
+    </div>
+  </div>
+</div>
+</section>
+<section class="projects">
+<div class="projects-inner">
+  <div class="sec-label fade"><s>所成</s></div>
+  <div class="proj-list">
+    <div class="proj-card fade">
+      <div class="proj-head"><span class="proj-name">江湖如此多娇</span><span class="proj-type">国风武侠卡牌 · 200万 DAU</span></div>
+      <div class="proj-role">剧情总策划 · 带领 2 人内容团队</div>
+      <div class="proj-desc">主导 200 万 DAU 核心项目的世界观底层搭建、主线剧本与 70+ 角色人设矩阵，并统筹越南出海版本。</div>
+      <div class="proj-points">
+        <div class="proj-point">构建包含 8 大门派、百年历史年表的世界观架构，通过地图物件、隐秘 NPC 对话做环境碎片化叙事</div>
+        <div class="proj-point">强化角色情感羁绊触点，助力海外测试核心次留与探索区域转化率提升 15%</div>
+        <div class="proj-point">用 Midjourney / FLUX 制作角色三视图、服饰拆解图与剧情/战斗高光分镜示意，沟通效率提升 30%</div>
+        <div class="proj-point">独立负责越南版多语言文本改写，调整武侠术语表达，消除文化隔阂</div>
+      </div>
+    </div>
+    <div class="proj-card fade">
+      <div class="proj-head"><span class="proj-name">芙蓉伎院</span><span class="proj-type">古装权谋 · 女性群像互动影游</span></div>
+      <div class="proj-role">项目负责人 · 前期全案</div>
+      <div class="proj-desc">从内容与玩法角度独立完成全案策划，规划多分支互动叙事体验。</div>
+      <div class="proj-points">
+        <div class="proj-point">独立完成 180 分钟体验全案，规划 5 名核心女性角色成长线与 8 类主要结局</div>
+        <div class="proj-point">设计变量、事件、证据链及结局判定逻辑，构建多分支叙事</div>
+        <div class="proj-point">将蒙眼辨音、曲谱解密、档案检索等玩法融入剧情节点，使玩法决策直接影响情感走向与结局分支</div>
+      </div>
+    </div>
+    <div class="proj-card fade">
+      <div class="proj-head"><span class="proj-name">Merge Family · Animal School</span><span class="proj-type">休闲养成 · 模拟经营 / 海外出海</span></div>
+      <div class="proj-role">主策划 · 独立研发与落地</div>
+      <div class="proj-desc">两款产品主攻北美、欧洲市场，均成功上架 Google Play 并实现商业化验证。</div>
+      <div class="proj-points">
+        <div class="proj-point">独立负责玩法系统设计、数值表格配置、UI/ICON 规范包装及全部出海多语言剧情文本</div>
+        <div class="proj-point">确立轻度治愈系家庭叙事风格，撰写全套对话与商业化包装文本</div>
+        <div class="proj-point">推动项目顺利通过 Google Play 合规审查并上线</div>
+      </div>
+    </div>
+    <div class="proj-card fade">
+      <div class="proj-head"><span class="proj-name">巨兽指挥官</span><span class="proj-type">全球化 SLG 手游</span></div>
+      <div class="proj-role">游戏策划 · 英雄传记与开篇叙事</div>
+      <div class="proj-desc">参与 SLG 竞品分析与核心系统设计，负责初版全球化世界观构建与多文化融合剧情框架。</div>
+      <div class="proj-points">
+        <div class="proj-point">编写多文化背景英雄传记，构建多文化融合的剧情框架</div>
+        <div class="proj-point">设计新手引导开篇剧情分镜，将世界观高潮与核心玩法教学深度融合，提升新玩家初期沉浸感与留存</div>
+      </div>
+    </div>
+  </div>
 </div>
 </section>
 <section class="works">
@@ -339,6 +430,40 @@ footer{background:#1a1a1a;color:rgba(240,237,232,0.2);text-align:center;padding:
     </div>
   </div>
   <div class="works-dots" id="worksDots"></div>
+</section>
+<section class="character">
+<div class="char-inner">
+  <div class="sec-label fade"><s>角色</s></div>
+  <div class="char-poem fade">心窄体胖衣衫锦，追毫逐厘富人家。<br>浮生一饕金银梦，丹丸出袖笑珠仙。</div>
+  <div class="char-grid fade">
+    <div class="char-cell"><div class="char-key">姓名</div><div class="char-val">金唤裕</div></div>
+    <div class="char-cell"><div class="char-key">诨号</div><div class="char-val">笑猪仙 · 红珠剑仙 · 金大掌柜</div></div>
+    <div class="char-cell"><div class="char-key">身份</div><div class="char-val">通宝商号大掌柜 / 剑仙</div></div>
+    <div class="char-cell"><div class="char-key">门派</div><div class="char-val">天问阁</div></div>
+    <div class="char-cell"><div class="char-key">出生地</div><div class="char-val">东海渔村</div></div>
+    <div class="char-cell"><div class="char-key">法宝武器</div><div class="char-val">东海红珠</div></div>
+    <div class="char-cell"><div class="char-key">所习功法</div><div class="char-val">天问三剑</div></div>
+    <div class="char-cell"><div class="char-key">信仰</div><div class="char-val">道</div></div>
+    <div class="char-cell"><div class="char-key">口癖</div><div class="char-val">「好说好说」</div></div>
+    <div class="char-cell"><div class="char-key">习惯动作</div><div class="char-val">手上盘珠子</div></div>
+    <div class="char-cell"><div class="char-key">爱好</div><div class="char-val">金子、美食</div></div>
+    <div class="char-cell"><div class="char-key">恐惧</div><div class="char-val">贫穷、饥饿</div></div>
+    <div class="char-cell char-val--wide"><div class="char-key">特殊能力</div><div class="char-val">能一眼分辨出银票真伪和面值，听声音分辨容器里金子数量</div></div>
+    <div class="char-cell char-val--wide"><div class="char-key">个人理想</div><div class="char-val">成为当今世上最有钱的人</div></div>
+    <div class="char-cell char-val--wide"><div class="char-key">外貌特征</div><div class="char-val">五短身材，肤色黝黑，脸大如盘；爱笑，笑起来看不见眼睛；一头干练的短发，戴着员外帽，膀大腰圆，喜欢穿名贵织物做成的华贵服饰；走路挺着肚子，手里一直盘玩着三颗巨大的东海红珍珠；腰间别着一把算盘，走路时啪啪作响。</div></div>
+    <div class="char-cell char-val--wide"><div class="char-key">性格特征</div><div class="char-val">爱财，对钱财锱铢必较；抠门，占小便宜的拥护者；品位差，什么贵就把什么穿在身上，尤爱金色；爱吃，吃相恐怖、狼吞虎咽；面对师傅十分怯懦；正义感极强，面对家国苍生之事，千里单骑、无惧生死。</div></div>
+    <div class="char-cell char-val--wide"><div class="char-key">主要成就</div><div class="char-val">学成时被誉为天问阁第一天才；开设流通范围最广的商号「通宝商号」；一文钱三剑击杀北陆蛮将郝云升；一剑唤出东海三千斛红珠，力战飞升剑神。</div></div>
+  </div>
+  <div class="char-bio fade">
+    <h3>人物小传</h3>
+    <p>金唤裕出生于东海一小渔村，家中贫寒，自幼打鱼捞珠贴补家用。捞珠时偶遇天问阁阁主应高邈自海外归来，发觉其剑道天赋卓绝，便带他前往天问阁修习天问三剑。纵然天赋极高，却更喜商贾贸易，屡次从商被应高邈发觉后重罚。及冠时，为躲阁主责罚，展示一剑破云功力，被传为天问阁第一天才。阁主羽化后，将阁主之位传给了第二弟子，金唤裕只得其身外物，便以其中最名贵的东海红珠作为武器纪念阁主。之后携钱财开设通宝商号，不问世事，只问钱财，不再出剑，仅日夜盘玩红珠修炼剑意。十年后，通宝商号成为流通第一商号，钱财不断。经年北陆铁蹄染指东陆，一路摧城残杀，民不聊生。金唤裕日夜奔赴，自付一文钱，三红珠齐出，大喝「问地，问天，问苍生」，斩落北陆第一将郝云升后回府继续营生，并未留下名号。因其体型与兵器过于瞩目，便传出了「笑猪（珠）仙」一类的名号。但心有杂念，未能入仙人境界。知天命时，北陆方士洞开天门引下仙人，矛头直指东陆，金唤裕顿悟三问最后一问，于家乡东海小渔村力战剑神，问得苍生，借东海三千斛红珠，剑指天门。重封天门后，坐地羽化，笑道：「好说好说，三问无憾。」</p>
+  </div>
+  <div class="char-gallery fade">
+    <figure><img src="assets/character-asset.jpg" alt="金唤裕 · 角色资产"><figcaption>角色资产</figcaption></figure>
+    <figure><img src="assets/scene-asset.jpg" alt="金唤裕 · 场景资产"><figcaption>场景资产</figcaption></figure>
+    <figure class="g-wide"><img src="assets/storyboard.jpg" alt="金唤裕 · 故事板"><figcaption>故事板</figcaption></figure>
+  </div>
+</div>
 </section>
 <div class="modal-overlay" id="modalOverlay" onclick="if(event.target.id==='modalOverlay')closeModal()">
   <div class="modal-box">
